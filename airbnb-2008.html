@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)file:///Volumes/SSD/Downloads/vc-report.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VC Investment Committee — AirBed&amp;Breakfast (2008)</title>
+<link href="./VC Investment Committee — AirBed&amp;Breakfast (2008)_files/css2" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-card: #111111;
+  --bg-card-hover: #181818;
+  --border: #222222;
+  --text-primary: #e8e6e3;
+  --text-secondary: #9a9aad;
+  --text-muted: #5a5a70;
+  --accent-green: #00e676;
+  --accent-green-dim: #00e67620;
+  --accent-red: #ff5252;
+  --accent-red-dim: #ff525220;
+  --accent-yellow: #ffd740;
+  --accent-yellow-dim: #ffd74020;
+  --accent-blue: #448aff;
+  --accent-blue-dim: #448aff15;
+  --accent-purple: #b388ff;
+  --accent-gold: #d4a574;
+  --accent-cyan: #18ffff;
+  --gradient-hero: linear-gradient(135deg, #000000 0%, #0f0a1a 50%, #0a0f1a 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent-blue);
+  color: white;
+}
+
+/* ===== NOISE TEXTURE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ===== NAVIGATION ===== */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.nav-logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+  background: var(--bg-card);
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-hero);
+  position: relative;
+  overflow: hidden;
+  padding: 6rem 2rem 4rem;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 800px; height: 800px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(68,138,255,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-content {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  animation: fadeUp 1s ease-out;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  border: 1px solid var(--accent-gold);
+  padding: 0.4rem 1.2rem;
+  border-radius: 100px;
+  margin-bottom: 2.5rem;
+  opacity: 0.9;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #e8e6e3, #d4a574);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero h1 span {
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.5em;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 0.3em;
+}
+
+.hero-meta {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.hero-verdict-bar {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+}
+
+.verdict-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.verdict-chip.invest { background: var(--accent-green-dim); color: var(--accent-green); border: 1px solid rgba(0,230,118,0.2); }
+.verdict-chip.pass { background: var(--accent-red-dim); color: var(--accent-red); border: 1px solid rgba(255,82,82,0.2); }
+.verdict-chip.dig { background: var(--accent-yellow-dim); color: var(--accent-yellow); border: 1px solid rgba(255,215,64,0.2); }
+
+/* ===== LAYOUT ===== */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ===== STAGE HEADER ===== */
+.stage-section {
+  padding: 5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.stage-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  margin-bottom: 0.75rem;
+}
+
+.stage-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.stage-subtitle {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 3rem;
+  max-width: 600px;
+}
+
+/* ===== DEAL MEMO CARDS ===== */
+.memo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.memo-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s;
+}
+
+.memo-card:hover {
+  border-color: var(--text-muted);
+  transform: translateY(-2px);
+}
+
+.memo-card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.memo-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.memo-card p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.memo-card.full-width {
+  grid-column: 1 / -1;
+}
+
+/* ===== MARKET SIZE VISUAL ===== */
+.market-visual {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.market-bubble {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.market-bubble .circle {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+}
+
+.market-bubble:nth-child(1) .circle { width: 140px; height: 140px; font-size: 1.2rem; }
+.market-bubble:nth-child(2) .circle { width: 100px; height: 100px; font-size: 0.95rem; }
+.market-bubble:nth-child(3) .circle { width: 70px; height: 70px; font-size: 0.75rem; }
+
+.market-bubble .label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ===== TEAM ===== */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.team-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.team-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  margin: 0 auto 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.team-name { font-weight: 700; font-size: 0.9rem; }
+.team-role { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+/* ===== DEBATE TRIGGERS ===== */
+.trigger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.trigger-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border-left: 3px solid var(--accent-red);
+  border-radius: 0 8px 8px 0;
+}
+
+.trigger-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-red);
+  min-width: 20px;
+}
+
+.trigger-text {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.trigger-text strong {
+  color: var(--text-primary);
+}
+
+/* ===== PANEL SELECTION ===== */
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 768px) {
+  .panel-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+
+.panel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+
+.panel-card.bull::before { background: var(--accent-green); }
+.panel-card.bear::before { background: var(--accent-red); }
+.panel-card.wild::before { background: var(--accent-purple); }
+
+.panel-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.panel-card.bull .panel-role { color: var(--accent-green); }
+.panel-card.bear .panel-role { color: var(--accent-red); }
+.panel-card.wild .panel-role { color: var(--accent-purple); }
+
+.panel-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.panel-reason {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ===== VC EVALUATIONS ===== */
+.vc-eval {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 1.25rem;
+  transition: all 0.3s;
+}
+
+.vc-eval:hover {
+  border-color: var(--text-muted);
+}
+
+.vc-eval-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.vc-eval-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.vc-eval-name .emoji { margin-right: 0.5rem; }
+
+.vc-eval-tag {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.vc-verdict-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+}
+
+.vc-verdict-badge.invest { background: var(--accent-green-dim); color: var(--accent-green); }
+.vc-verdict-badge.pass { background: var(--accent-red-dim); color: var(--accent-red); }
+.vc-verdict-badge.dig { background: var(--accent-yellow-dim); color: var(--accent-yellow); }
+
+.vc-eval-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .vc-eval-body { grid-template-columns: 1fr; }
+}
+
+.vc-eval-col h4 {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.vc-eval-col.strengths h4 { color: var(--accent-green); }
+.vc-eval-col.concerns h4 { color: var(--accent-red); }
+
+.vc-eval-col li {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+  margin-left: 1rem;
+  line-height: 1.5;
+}
+
+.vc-perspective {
+  padding: 1rem 1.25rem;
+  background: var(--accent-blue-dim);
+  border-left: 2px solid var(--accent-blue);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ===== DEBATE ROUNDS ===== */
+.round {
+  margin-bottom: 3rem;
+}
+
+.round-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.round-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--border);
+  line-height: 1;
+}
+
+.round-title {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.debate-entry {
+  padding: 1.75rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  position: relative;
+  border: 1px solid var(--border);
+}
+
+.debate-entry.bull {
+  background: linear-gradient(135deg, rgba(0,230,118,0.03), transparent);
+  border-left: 3px solid var(--accent-green);
+}
+
+.debate-entry.bear {
+  background: linear-gradient(135deg, rgba(255,82,82,0.03), transparent);
+  border-left: 3px solid var(--accent-red);
+}
+
+.debate-entry.wild {
+  background: linear-gradient(135deg, rgba(179,136,255,0.03), transparent);
+  border-left: 3px solid var(--accent-purple);
+}
+
+.debate-speaker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.debate-role-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.bull .debate-role-tag { background: var(--accent-green-dim); color: var(--accent-green); }
+.bear .debate-role-tag { background: var(--accent-red-dim); color: var(--accent-red); }
+.wild .debate-role-tag { background: rgba(179,136,255,0.15); color: var(--accent-purple); }
+
+.debate-speaker-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.debate-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.debate-text strong { color: var(--text-primary); font-weight: 600; }
+
+/* ===== FINAL VERDICTS ===== */
+.verdicts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .verdicts-grid { grid-template-columns: 1fr; }
+}
+
+.verdict-card {
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.verdict-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+}
+
+.verdict-card.invest-v::before { background: var(--accent-green); }
+.verdict-card.dig-v::before { background: var(--accent-yellow); }
+
+.verdict-card .v-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.verdict-card .v-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.verdict-card .v-decision {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.verdict-card.invest-v .v-decision { color: var(--accent-green); }
+.verdict-card.dig-v .v-decision { color: var(--accent-yellow); }
+
+.verdict-card .v-summary {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ===== KEY INSIGHTS ===== */
+.insight {
+  padding: 1.5rem 1.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.insight-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--accent-gold);
+  line-height: 1;
+  min-width: 36px;
+}
+
+.insight-content h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.insight-content p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ===== QUESTIONS ===== */
+.questions-section {
+  margin-bottom: 2.5rem;
+}
+
+.questions-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.questions-header .q-emoji { font-size: 1.3rem; }
+
+.questions-header h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.question-item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(42,42,58,0.5);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  display: flex;
+  gap: 0.75rem;
+}
+
+.question-item:last-child { border-bottom: none; }
+
+.q-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  min-width: 20px;
+  padding-top: 2px;
+}
+
+/* ===== ACTION PLANS ===== */
+.action-plan {
+  margin-bottom: 2.5rem;
+}
+
+.action-plan-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.action-plan-header h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.action-step {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 0.75rem;
+}
+
+.step-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  background: rgba(24,255,255,0.1);
+  width: 28px; height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.step-content h5 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.step-content p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ===== EXECUTIVE SUMMARY ===== */
+.exec-summary {
+  background: linear-gradient(135deg, rgba(68,138,255,0.05), rgba(179,136,255,0.05));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin: 2rem 0;
+  position: relative;
+}
+
+.exec-summary::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-gold));
+  border-radius: 16px 16px 0 0;
+}
+
+.exec-summary p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.exec-summary strong { color: var(--text-primary); }
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.footer .epilogue {
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* ===== UTILITY ===== */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 2rem 0;
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">VC IC Simulator</div>
+    <ul class="nav-links">
+      <li><a href="file:///Volumes/SSD/Downloads/vc-report.html#stage1">Deal Memo</a></li>
+      <li><a href="file:///Volumes/SSD/Downloads/vc-report.html#stage2">VC Evaluation</a></li>
+      <li><a href="file:///Volumes/SSD/Downloads/vc-report.html#stage3">IC Debate</a></li>
+      <li><a href="file:///Volumes/SSD/Downloads/vc-report.html#stage4">Final Report</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Investment Committee Simulation</div>
+    <h1>AirBed&amp;Breakfast <span>Original Pitch Deck Analysis — 2008</span></h1>
+    <div class="hero-verdict-bar">
+      <div class="verdict-chip invest">🟢 INVEST × 2</div>
+      <div class="verdict-chip dig">🟡 DIG DEEPER × 1</div>
+    </div>
+    <div class="hero-meta">15 VC Personas · 4-Stage Analysis · 5-Round Debate</div>
+  </div>
+</section>
+
+<!-- STAGE 1: DEAL MEMO -->
+<section id="stage1" class="stage-section">
+<div class="container">
+  <div class="stage-label">📋 Stage 1</div>
+  <div class="stage-title">Deal Memo Extraction</div>
+  <div class="stage-subtitle">Extracting structured investment information from the pitch deck.</div>
+
+  <!-- Deal Structure -->
+  <div class="memo-grid">
+    <div class="memo-card fade-in">
+      <div class="memo-card-label">Problem</div>
+      <p>Online travel booking is expensive, and hotels offer experiences disconnected from local cities and culture. There is no easy way to stay at a local's home.</p>
+    </div>
+    <div class="memo-card fade-in">
+      <div class="memo-card-label">Solution</div>
+      <p>A web platform where users rent out their space to travelers. Travelers save money, hosts earn income, and both sides share culture.</p>
+    </div>
+    <div class="memo-card fade-in">
+      <div class="memo-card-label">Business Model</div>
+      <p><strong>10% commission</strong> per transaction. Average stay $80/night × 3 nights = $240, average fee <strong>$25</strong>.</p>
+    </div>
+    <div class="memo-card fade-in">
+      <div class="memo-card-label">Stage</div>
+      <p><strong>Pre-Seed / Angel Round</strong><br>$500K → 80K transactions within 12 months → $2M revenue target</p>
+    </div>
+  </div>
+
+  <!-- Market Size -->
+  <div class="memo-card-label" style="margin-bottom: 0.75rem; margin-top: 2rem;">Market Size</div>
+  <div class="market-visual">
+    <div class="market-bubble">
+      <div class="circle" style="width:140px;height:140px;font-size:1.1rem;">2B+</div>
+      <div class="label">TAM<br>Trips Worldwide</div>
+    </div>
+    <div class="market-bubble">
+      <div class="circle" style="width:100px;height:100px;font-size:0.95rem;">560M</div>
+      <div class="label">SAM<br>Budget &amp; Online</div>
+    </div>
+    <div class="market-bubble">
+      <div class="circle" style="width:70px;height:70px;font-size:0.75rem;">84M</div>
+      <div class="label">SOM<br>15% Share</div>
+    </div>
+  </div>
+
+  <!-- Traction -->
+  <div class="memo-grid" style="margin-top: 1.5rem;">
+    <div class="memo-card fade-in">
+      <div class="memo-card-label">Traction / Validation</div>
+      <p>No proprietary hard metrics disclosed. Launched around DNC, secured press coverage (Webware, Mashable, Springwise). Cited Couchsurfing's <strong>660K users</strong> and Craigslist's <strong>50K temporary housing listings/week</strong> as market validation proxies.</p>
+    </div>
+    <div class="memo-card fade-in">
+      <div class="memo-card-label">Long-term Projection</div>
+      <p>84M trips × $25 avg fee = <strong>$2.1B Revenue</strong> (2011 projection). An extremely aggressive assumption relative to current traction.</p>
+    </div>
+  </div>
+
+  <!-- Team -->
+  <div class="memo-card-label" style="margin-top: 2rem; margin-bottom: 0.75rem;">Team</div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">🎨</div>
+      <div class="team-name">Joe Gebbia</div>
+      <div class="team-role">UI &amp; PR · RISD · Dual BFA</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">💼</div>
+      <div class="team-name">Brian Chesky</div>
+      <div class="team-role">BizDev &amp; Brand · RISD</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">💻</div>
+      <div class="team-name">Nathan Blecharcyk</div>
+      <div class="team-role">Developer · Harvard CS</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">🧭</div>
+      <div class="team-name">Michael Seibel</div>
+      <div class="team-role">Advisor · Justin.tv CEO</div>
+    </div>
+  </div>
+
+  <!-- Competition -->
+  <div class="memo-card full-width fade-in" style="margin-top: 1rem;">
+    <div class="memo-card-label">Competition</div>
+    <p><strong>Offline + Low-cost:</strong> CouchSurfing (free/no transactions), Craigslist (unstructured), BedandBreakfast.com<br>
+    <strong>Online + Premium:</strong> Hotels.com, Orbitz, Rentahome, VRBO<br>
+    <strong>AB&amp;B Positioning:</strong> Affordable + Online Transaction — a uniquely unoccupied position. First transaction-based platform with host income incentives, profile system, and design/brand differentiation.</p>
+  </div>
+
+  <!-- Debate Triggers -->
+  <div class="memo-card-label" style="margin-top: 2rem; margin-bottom: 0.75rem;">🚨 Debate Triggers</div>
+  <div class="trigger-list">
+    <div class="trigger-item fade-in"><div class="trigger-num">01</div><div class="trigger-text"><strong>Complete absence of Trust &amp; Safety</strong> — The concept involves staying in a stranger's home, yet there is zero mention of insurance, identity verification, or dispute resolution</div></div>
+    <div class="trigger-item fade-in"><div class="trigger-num">02</div><div class="trigger-text"><strong>Near-zero traction</strong> — No hard metrics such as actual transaction volume, MAU, or revenue</div></div>
+    <div class="trigger-item fade-in"><div class="trigger-num">03</div><div class="trigger-text"><strong>Unrealistic $2.1B projection</strong> — The assumption of 15% market share from 84M trips is overly aggressive</div></div>
+    <div class="trigger-item fade-in"><div class="trigger-num">04</div><div class="trigger-text"><strong>Execution capability of a designer-led team</strong> — Technical capacity depends entirely on Nathan alone; no marketplace scaling experience</div></div>
+    <div class="trigger-item fade-in"><div class="trigger-num">05</div><div class="trigger-text"><strong>Zero mention of regulatory risk</strong> — Short-term rental regulations, taxes, insurance, and zoning laws completely ignored</div></div>
+    <div class="trigger-item fade-in"><div class="trigger-num">06</div><div class="trigger-text"><strong>No unit economics</strong> — CAC, LTV, retention, and cohort data entirely absent</div></div>
+    <div class="trigger-item fade-in"><div class="trigger-num">07</div><div class="trigger-text"><strong>Chicken-and-egg problem</strong> — The cold start strategy for this two-sided marketplace is limited to "event targeting"</div></div>
+  </div>
+
+  <!-- Panel Selection -->
+  <div class="stage-label" style="margin-top: 3.5rem;">Debate Panel Selection</div>
+  <div class="panel-grid">
+    <div class="panel-card bull fade-in">
+      <div class="panel-role">🟢 THE BULL</div>
+      <div class="panel-name">Marc Andreessen 🔵</div>
+      <div class="panel-reason">A story of software devouring the $60B+ hotel industry. Massive industry disruption, platforms, network effects — aligns perfectly with his core thesis.</div>
+    </div>
+    <div class="panel-card bear fade-in">
+      <div class="panel-role">🔴 THE BEAR</div>
+      <div class="panel-name">Bill Gurley 🩷</div>
+      <div class="panel-reason">The marketplace master. Best positioned to skewer the absence of unit economics, the unrealistic $2.1B projection, and the real difficulties of two-sided marketplaces.</div>
+    </div>
+    <div class="panel-card wild fade-in">
+      <div class="panel-role">🃏 WILD CARD</div>
+      <div class="panel-name">Clayton Christensen 📘</div>
+      <div class="panel-reason">Is AB&amp;B truly "disruptive innovation"? The only person who can analyze through a framework whether it fits the textbook pattern of low-end disruption.</div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- STAGE 2: 10 VC EVALUATIONS -->
+<section id="stage2" class="stage-section">
+<div class="container">
+  <div class="stage-label">🧠 Stage 2</div>
+  <div class="stage-title">10-Person VC Evaluation</div>
+  <div class="stage-subtitle">10 VC Gurus independently evaluate from their own perspectives.</div>
+
+  <!-- 1. Peter Thiel -->
+  <div class="vc-eval fade-in">
+    <div class="vc-eval-header">
+      <div><div class="vc-eval-name"><span class="emoji">🟣</span> Peter Thiel</div><div class="vc-eval-tag">Zero to One Pioneer</div></div>
+      <div class="vc-verdict-badge dig">🟡 DIG DEEPER</div>
+    </div>
+    <div class="vc-eval-body">
+      <div class="vc-eval-col strengths"><h4>Strengths</h4><ul>
+        <li>A true 0→1 — turning "sleeping at a stranger's home" into a market. Nobody thinks it works = a good secret</li>
+        <li>Potential to create a new category between CouchSurfing (free/non-business) and hotels (incumbents)</li>
+      </ul></div>
+      <div class="vc-eval-col concerns"><h4>Concerns</h4><ul>
+        <li>"15% of the travel market" is competition-premise thinking. Dominating a small monopolizable market should come first</li>
+        <li>Monopoly mechanism unclear. Multi-homing (dual-listing on Craigslist) is too easy</li>
+      </ul></div>
+    </div>
+    <div class="vc-perspective">"The real question isn't 'why is this possible now?' but 'why do most people think this is crazy?' The upside when that 'public conviction' turns out to be wrong is enormous."</div>
+  </div>
+
+  <!-- 2. Marc Andreessen -->
+  <div class="vc-eval fade-in">
+    <div class="vc-eval-header">
+      <div><div class="vc-eval-name"><span class="emoji">🔵</span> Marc Andreessen</div><div class="vc-eval-tag">Software is Eating the World</div></div>
+      <div class="vc-verdict-badge invest">🟢 INVEST</div>
+    </div>
+    <div class="vc-eval-body">
+      <div class="vc-eval-col strengths"><h4>Strengths</h4><ul>
+        <li>A software platform entering the $60B+ hotel industry — a classic "software is eating the world" case</li>
+        <li>Potential for two-sided marketplace network effects</li>
+        <li>2008 recession → desire for extra income + affordable accommodation. Perfect macro timing</li>
+      </ul></div>
+      <div class="vc-eval-col concerns"><h4>Concerns</h4><ul>
+        <li>Insufficient technical talent — engineering capacity needed at scaling stage</li>
+        <li>Regulatory risk completely ignored. Hotel industry lobbying power underestimated</li>
+      </ul></div>
+    </div>
+    <div class="vc-perspective">"This isn't just about cheap accommodation — it's about turning every vacant room in the world into inventory. Hotels spend hundreds of millions to add rooms, but this platform creates infinite inventory at zero capital cost."</div>
+  </div>
+
+  <!-- 3. Bill Gurley -->
+  <div class="vc-eval fade-in">
+    <div class="vc-eval-header">
+      <div><div class="vc-eval-name"><span class="emoji">🩷</span> Bill Gurley</div><div class="vc-eval-tag">Master of Unit Economics</div></div>
+      <div class="vc-verdict-badge pass">🔴 PASS</div>
+    </div>
+    <div class="vc-eval-body">
+      <div class="vc-eval-col strengths"><h4>Strengths</h4><ul>
+        <li>10% take rate is a healthy marketplace model</li>
+        <li>Superior UX and transaction safety compared to Craigslist</li>
+      </ul></div>
+      <div class="vc-eval-col concerns"><h4>Concerns</h4><ul>
+        <li>Unit economics data is literally zero</li>
+        <li>$2.1B projection is a chain of top-down assumptions</li>
+        <li>Costs and quality control challenges of securing host supply are ignored</li>
+      </ul></div>
+    </div>
+    <div class="vc-perspective">"This deck talks about $2.1B in revenue without showing a single cohort data point. I'm a person who loves spreadsheets, but there are no numbers here to put into one."</div>
+  </div>
+
+  <!-- 4. Elad Gil -->
+  <div class="vc-eval fade-in">
+    <div class="vc-eval-header">
+      <div><div class="vc-eval-name"><span class="emoji">🟤</span> Elad Gil</div><div class="vc-eval-tag">High Growth Handbook</div></div>
+      <div class="vc-verdict-badge dig">🟡 DIG DEEPER</div>
+    </div>
+    <div class="vc-eval-body">
+      <div class="vc-eval-col strengths"><h4>Strengths</h4><ul>
+        <li>Market timing: 2008 financial crisis = extra income + travel savings. Macro tailwinds</li>
+        <li>Event-targeting GTM is a clever approach to solving cold start</li>
+      </ul></div>
+      <div class="vc-eval-col concerns"><h4>Concerns</h4><ul>
+        <li>Team lacks scaling experience. No track record operating a global marketplace</li>
+        <li>$500K fund allocation (hiring, marketing, ops) breakdown not disclosed</li>
+      </ul></div>
+    </div>
+    <div class="vc-perspective">"By the checklist — massive market ✅, timing ✅, clear business model ✅. But execution plan ❌. We need to demand a 'week-by-week action plan for securing the first 1,000 listings.'"</div>
+  </div>
+
+  <!-- 5. Fred Wilson -->
+  <div class="vc-eval fade-in">
+    <div class="vc-eval-header">
+      <div><div class="vc-eval-name"><span class="emoji">🟢</span> Fred Wilson</div><div class="vc-eval-tag">Guardian of Network Effects</div></div>
+      <div class="vc-verdict-badge invest">🟢 INVEST</div>
+    </div>
+    <div class="vc-eval-body">
+      <div class="vc-eval-col strengths"><h4>Strengths</h4><ul>
+        <li>Textbook two-sided network effects. The stronger the virtuous cycle, the harder competitor entry becomes</li>
+        <li>Review/profile system = reputation asset → switching costs</li>
+      </ul></div>
+      <div class="vc-eval-col concerns"><h4>Concerns</h4><ul>
+        <li>Are network effects local vs. global? Potential for repeated cold starts city by city</li>
+        <li>Craigslist multi-homing is too easy → dilutes network effects</li>
+      </ul></div>
+    </div>
+    <div class="vc-perspective">"Which side is harder to capture? Hosts. The Craigslist dual-posting strategy is clever — bootstrapping by borrowing from an existing network."</div>
+  </div>
+
+  <!-- 6. Arjun Sethi -->
+  <div class="vc-eval fade-in">
+    <div class="vc-eval-header">
+      <div><div class="vc-eval-name"><span class="emoji">⚫</span> Arjun Sethi</div><div class="vc-eval-tag">Data Doesn't Lie</div></div>
+      <div class="vc-verdict-badge pass">🔴 PASS</div>
+    </div>
+    <div class="vc-eval-body">
+      <div class="vc-eval-col strengths"><h4>Strengths</h4><ul>
+        <li>The platform actually exists and runs. Couchsurfing's 660K serves as a market demand proxy</li>
+      </ul></div>
+      <div class="vc-eval-col concerns"><h4>Concerns</h4><ul>
+        <li>Retention curves, cohort analysis, conversion rates, NPS — all absent</li>
+        <li>"Market validation" amounts to citing competitor numbers</li>
+        <li>Investing without quantitative PMF evidence is nothing but a prayer</li>
+      </ul></div>
+    </div>
+    <div class="vc-perspective">"Through the Magic 8-Ball framework — no Growth Accounting, no Quick Ratio, and we don't even know the shape of the retention curve. This isn't investing, it's praying."</div>
+  </div>
+
+  <!-- 7. Reid Hoffman -->
+  <div class="vc-eval fade-in">
+    <div class="vc-eval-header">
+      <div><div class="vc-eval-name"><span class="emoji">🔷</span> Reid Hoffman</div><div class="vc-eval-tag">Father of Blitzscaling</div></div>
+      <div class="vc-verdict-badge invest">🟢 INVEST</div>
+    </div>
+    <div class="vc-eval-body">
+      <div class="vc-eval-col strengths"><h4>Strengths</h4><ul>
+        <li>Winner-take-all market structure: network effects + brand + review accumulation = overwhelming first-mover advantage</li>
+        <li>Software platform enables global expansion</li>
+      </ul></div>
+      <div class="vc-eval-col concerns"><h4>Concerns</h4><ul>
+        <li>Not yet at blitzscaling stage. PMF unproven</li>
+        <li>Current product appears event-dependent</li>
+      </ul></div>
+    </div>
+    <div class="vc-perspective">"What I learned at PayPal — a market that looks small early on can be the gateway to an enormous one. Starting with event accommodations, they could end up dominating all travel lodging."</div>
+  </div>
+
+  <!-- 8. Sam Altman -->
+  <div class="vc-eval fade-in">
+    <div class="vc-eval-header">
+      <div><div class="vc-eval-name"><span class="emoji">🌐</span> Sam Altman</div><div class="vc-eval-tag">Think Bigger</div></div>
+      <div class="vc-verdict-badge invest">🟢 INVEST</div>
+    </div>
+    <div class="vc-eval-body">
+      <div class="vc-eval-col strengths"><h4>Strengths</h4><ul>
+        <li>Every empty room in the world = potential inventory. An idea large enough to change how the world works</li>
+        <li>Design background is actually a strength — what if a UX-obsessed team builds a marketplace?</li>
+      </ul></div>
+      <div class="vc-eval-col concerns"><h4>Concerns</h4><ul>
+        <li>$500K round feels too small for the vision</li>
+        <li>Pure business model innovation — curious about the technical barriers to entry</li>
+      </ul></div>
+    </div>
+    <div class="vc-perspective">"The most important thing at YC is 'are these founders born to solve this problem?' Two RISD designers reinventing hospitality? It sounds crazy, but those are the ideas that change the world."</div>
+  </div>
+
+  <!-- 9. Garry Tan -->
+  <div class="vc-eval fade-in">
+    <div class="vc-eval-header">
+      <div><div class="vc-eval-name"><span class="emoji">🟡</span> Garry Tan</div><div class="vc-eval-tag">Anti-Mimetic Investing</div></div>
+      <div class="vc-verdict-badge invest">🟢 INVEST</div>
+    </div>
+    <div class="vc-eval-body">
+      <div class="vc-eval-col strengths"><h4>Strengths</h4><ul>
+        <li>An idea everyone laughs at = the core of anti-mimetic investing. 10,000x returns come from deals that get the "LOL" reaction</li>
+        <li>Founder-market fit: insight born from the experience of renting out their own air mattress</li>
+      </ul></div>
+      <div class="vc-eval-col concerns"><h4>Concerns</h4><ul>
+        <li>$500K / 12 months = ~$40K/month. Tight for running a 3-person team in SF</li>
+        <li>Early community building is overly dependent on events</li>
+      </ul></div>
+    </div>
+    <div class="vc-perspective">"A deal everyone passes on. When you look into 'why they're passing,' it's often based on bias. 'People won't sleep at a stranger's house' is an assumption, not a fact."</div>
+  </div>
+
+  <!-- 10. Naval Ravikant -->
+  <div class="vc-eval fade-in">
+    <div class="vc-eval-header">
+      <div><div class="vc-eval-name"><span class="emoji">🧘</span> Naval Ravikant</div><div class="vc-eval-tag">Specific Knowledge + Leverage</div></div>
+      <div class="vc-verdict-badge dig">🟡 DIG DEEPER</div>
+    </div>
+    <div class="vc-eval-body">
+      <div class="vc-eval-col strengths"><h4>Strengths</h4><ul>
+        <li>A textbook case of code/media leverage. At scale, marginal cost approaches zero. Hotels need construction costs to add rooms</li>
+        <li>Compounding effect of reviews + trust + brand — a structure that becomes harder to compete against over time</li>
+      </ul></div>
+      <div class="vc-eval-col concerns"><h4>Concerns</h4><ul>
+        <li>Founders' "specific knowledge" is unclear. Design skills are substitutable</li>
+        <li>Customer service, dispute resolution, quality control — potential labor-intensive elements</li>
+      </ul></div>
+    </div>
+    <div class="vc-perspective">"The real question — can this business ride code leverage, or does it rely on people leverage? The platform is code, but trust is built by people. This tension is the crux."</div>
+  </div>
+
+</div>
+</section>
+
+<!-- STAGE 3: IC DEBATE -->
+<section id="stage3" class="stage-section">
+<div class="container">
+  <div class="stage-label">🔥 Stage 3</div>
+  <div class="stage-title">Investment Committee Debate</div>
+  <div class="stage-subtitle">The selected 3-person panel conducts a live IC debate over 5 rounds.</div>
+
+  <!-- Round 1 -->
+  <div class="round">
+    <div class="round-header">
+      <div class="round-num">01</div>
+      <div><div class="stage-label" style="margin:0">Round 1</div><div class="round-title">The Big Picture and Opening Positions</div></div>
+    </div>
+
+    <div class="debate-entry bull fade-in">
+      <div class="debate-speaker">
+        <span class="debate-role-tag">🟢 THE BULL</span>
+        <span class="debate-speaker-name">Marc Andreessen 🔵</span>
+      </div>
+      <div class="debate-text">
+        This is what I call an <strong>"it's time"</strong> moment. The hotel industry is a $60B+ market, and the internet still hasn't truly disrupted it. Expedia and Booking.com are merely distribution channels for existing hotels — they haven't changed the fundamental nature of lodging.<br><br>
+        What AB&amp;B is doing is entirely different. They're <strong>converting every vacant room in the world into lodging inventory</strong>. A hotel chain spends hundreds of thousands of dollars to build a single new room, but this platform can scale inventory infinitely at zero marginal cost.<br><br>
+        And look at the timing. It's 2008, and the economy is collapsing. People are desperate for extra income, and travel budgets are shrinking. This macro environment pushes both sides of AB&amp;B's marketplace simultaneously.
+      </div>
+    </div>
+
+    <div class="debate-entry bear fade-in">
+      <div class="debate-speaker">
+        <span class="debate-role-tag">🔴 THE BEAR</span>
+        <span class="debate-speaker-name">Bill Gurley 🩷</span>
+      </div>
+      <div class="debate-text">
+        Marc, I appreciate the enthusiasm, but let's look at the numbers first. The biggest problem with this deck? <strong>There is no data.</strong><br><br>
+        They project $2.1B in revenue but don't even tell us how many transactions they've done. They claim they'll hit "80K transactions in 12 months," but we don't know if their current daily volume is 1 or 100. This isn't a business plan — it's fiction.<br><br>
+        The market sizing is also a textbook <strong>top-down fantasy</strong>. "2B trips → 560M budget online → 84M = 15% market share." This kind of math would get you shown the door at a Benchmark partner meeting.
+      </div>
+    </div>
+
+    <div class="debate-entry wild fade-in">
+      <div class="debate-speaker">
+        <span class="debate-role-tag">🃏 WILD CARD</span>
+        <span class="debate-speaker-name">Clayton Christensen 📘</span>
+      </div>
+      <div class="debate-text">
+        Let's step back and look at this through a framework. From the Innovator's Dilemma perspective — AB&amp;B follows the <strong>pattern of classic low-end disruption</strong>. It's an inferior product compared to existing hotels, but it targets a <strong>non-consumption layer</strong>.<br><br>
+        The key question is — <strong>is this truly disruptive innovation, or merely a low-cost segment?</strong> To be genuinely disruptive, it must gradually move upmarket and eventually capture mainstream customers. Just as steel mini-mills climbed from rebar to structural steel. Can AB&amp;B go from air mattresses to business travelers?
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 2 -->
+  <div class="round">
+    <div class="round-header">
+      <div class="round-num">02</div>
+      <div><div class="stage-label" style="margin:0">Round 2</div><div class="round-title">Sparring with Specifics and Precedents</div></div>
+    </div>
+
+    <div class="debate-entry bull fade-in">
+      <div class="debate-speaker"><span class="debate-role-tag">🟢 THE BULL</span><span class="debate-speaker-name">Marc Andreessen 🔵</span></div>
+      <div class="debate-text">Bill, the criticism about lacking data is fair. But when you invested in Uber early on, there wasn't much data either.<br><br>Instead, let's look at proxies. <strong>Couchsurfing has 660K users</strong> — that means 660,000 people are willing to sleep at a stranger's home even for free. Craigslist has <strong>50K temporary housing listings per week</strong> — meaning supply already exists. There's demand and there's supply, but there's no proper marketplace connecting the two.<br><br>And Clayton, look at Netflix. It started with the inferior experience of DVD delivery and ended up toppling Hollywood.</div>
+    </div>
+    <div class="debate-entry bear fade-in">
+      <div class="debate-speaker"><span class="debate-role-tag">🔴 THE BEAR</span><span class="debate-speaker-name">Bill Gurley 🩷</span></div>
+      <div class="debate-text">Let's not bring up Uber. Uber had clear unit economics at the time of the first investment.<br><br>You're saying Couchsurfing's 660K proves AB&amp;B will succeed? <strong>Couchsurfing is free.</strong> And Craigslist's 50K listings are actually a danger signal — <strong>why would anyone pay a fee to do on AB&amp;B what's already available for free?</strong><br><br>Let's get specific: 80K transactions × $25 = $2M revenue. Subtract payment processing fees ~$1, customer service ~$3-5, servers, marketing ~$5-10 → net profit per transaction under $10. <strong>The burn rate alone doesn't add up.</strong></div>
+    </div>
+    <div class="debate-entry wild fade-in">
+      <div class="debate-speaker"><span class="debate-role-tag">🃏 WILD CARD</span><span class="debate-speaker-name">Clayton Christensen 📘</span></div>
+      <div class="debate-text">Bill's concerns are valid, but he's overlooking a crucial lesson from Disruption Theory. <strong>When you evaluate disruptive innovation using the financial frameworks of incumbents, you'll always conclude it's not worth investing in.</strong> Intel ignoring low-end chips, US Steel laughing off mini-mills — it's always the same pattern.<br><br>However, a word of caution for Marc — <strong>not every low-end entrant moves upmarket.</strong> There must be a "trajectory of improvement."</div>
+    </div>
+  </div>
+
+  <!-- Round 3 -->
+  <div class="round">
+    <div class="round-header">
+      <div class="round-num">03</div>
+      <div><div class="stage-label" style="margin:0">Round 3</div><div class="round-title">Deep Dive into Core Issues</div></div>
+    </div>
+
+    <div class="debate-entry bull fade-in">
+      <div class="debate-speaker"><span class="debate-role-tag">🟢 THE BULL</span><span class="debate-speaker-name">Marc Andreessen 🔵</span></div>
+      <div class="debate-text">Why pay a fee when free alternatives exist? Because of <strong>trust and convenience</strong>. Anyone who's used Craigslist knows — scammers, ghost listings, no payment guarantees. AB&amp;B offers a <strong>trust infrastructure</strong> of profiles, reviews, and online payments.<br><br>eBay was asked the same question in the beginning — "why pay a fee instead of using free newspaper classifieds?" The answer is the same — the trust, reach, and convenience of a marketplace are worth paying for.<br><br>And <strong>design is trust</strong>. The UX built by two RISD graduates is something Craigslist could never match.</div>
+    </div>
+    <div class="debate-entry bear fade-in">
+      <div class="debate-speaker"><span class="debate-role-tag">🔴 THE BEAR</span><span class="debate-speaker-name">Bill Gurley 🩷</span></div>
+      <div class="debate-text">The eBay analogy is good, but there's a critical difference — <strong>there was no physical safety issue</strong>. A bad deal on eBay? You lose $50. On AB&amp;B? <strong>Your physical safety could be at risk in a stranger's home.</strong><br><br>The most alarming omission in this deck is <strong>Trust &amp; Safety</strong>. Insurance? Identity verification? Screening? One bad headline in the news and this business could be finished.<br><br>"Design is trust," you say? A pretty UI doesn't solve safety problems.</div>
+    </div>
+    <div class="debate-entry wild fade-in">
+      <div class="debate-speaker"><span class="debate-role-tag">🃏 WILD CARD</span><span class="debate-speaker-name">Clayton Christensen 📘</span></div>
+      <div class="debate-text">Let's go deeper with the <strong>Jobs-to-be-Done</strong> framework. What is the real reason a customer "hires" AB&amp;B? The traveler's real job might be "<strong>wanting to feel like a local in a new city</strong>."<br><br>Here's why that matters — people looking for "cheap accommodation" are safety-sensitive, but <strong>people seeking "local experiences" intentionally embrace uncertainty.</strong> This psychological framing could become the real moat.<br><br>Marc, be careful — if you position as "a cheap hotel alternative," all of Bill's concerns are valid. <strong>Only by positioning as a "cultural sharing platform"</strong> can you ride the trajectory of disruptive innovation.</div>
+    </div>
+  </div>
+
+  <!-- Round 4 -->
+  <div class="round">
+    <div class="round-header">
+      <div class="round-num">04</div>
+      <div><div class="stage-label" style="margin:0">Round 4</div><div class="round-title">Converging on Core Issues</div></div>
+    </div>
+
+    <div class="debate-entry bull fade-in">
+      <div class="debate-speaker"><span class="debate-role-tag">🟢 THE BULL</span><span class="debate-speaker-name">Marc Andreessen 🔵</span></div>
+      <div class="debate-text">Bill, I take the safety concerns seriously. But — <strong>every platform business faced safety threats early on and became stronger by solving them.</strong> eBay→PayPal, Amazon→reviews+guarantees, Uber→GPS+verification.<br><br><strong>Trust is a solvable engineering problem.</strong> Review systems, identity verification, security deposits, insurance — these are engineering challenges, not fundamental flaws. Demanding perfect Trust &amp; Safety at the $500K Angel round stage is asking too much.</div>
+    </div>
+    <div class="debate-entry bear fade-in">
+      <div class="debate-speaker"><span class="debate-role-tag">🔴 THE BEAR</span><span class="debate-speaker-name">Bill Gurley 🩷</span></div>
+      <div class="debate-text">"We'll solve it later" only works in the bull case. But to be fair, <strong>what really concerns me most is the structural unit economics problem.</strong><br><br>From a $25 fee, subtract payment processing ~$1, customer service ~$3-5, marketing ~$5-10 → net profit per transaction under $10. Travel is a <strong>low-frequency transaction</strong> — 2-3 times per year, LTV $50-75. If CAC is high, you lose more money the faster you grow. Travel marketplaces are <strong>fundamentally a category where CAC payback is difficult.</strong></div>
+    </div>
+    <div class="debate-entry wild fade-in">
+      <div class="debate-speaker"><span class="debate-role-tag">🃏 WILD CARD</span><span class="debate-speaker-name">Clayton Christensen 📘</span></div>
+      <div class="debate-text">Bill's "low-frequency transaction" concern is the most structural question here. Through a <strong>Value Chain analysis</strong>, lodging is just one element of travel. Whether AB&amp;B can <strong>expand into adjacent services</strong> could be the answer to the LTV problem.<br><br>What if hosts offer city tours, cooking experiences, and other add-on services? That would be an evolution from a lodging platform to a <strong>local experiences platform</strong>. But this vision isn't in the current deck. Just as Amazon went from books to the "everything store" — the possibility exists, but it remains an unknown.</div>
+    </div>
+  </div>
+
+  <!-- Round 5 -->
+  <div class="round">
+    <div class="round-header">
+      <div class="round-num">05</div>
+      <div><div class="stage-label" style="margin:0">Round 5</div><div class="round-title">Final Positions + Conditional Views</div></div>
+    </div>
+
+    <div class="debate-entry bull fade-in">
+      <div class="debate-speaker"><span class="debate-role-tag">🟢 THE BULL</span><span class="debate-speaker-name">Marc Andreessen 🔵</span></div>
+      <div class="debate-text"><strong>Every marketplace looks like it has bad unit economics early on.</strong> Scale solves it. Professor Christensen's "local experiences platform" vision is exactly what I see. This isn't about booking rooms. It's a <strong>human-to-human trust network</strong>.<br><br>What you expect from a $500K Angel isn't a perfect business — it's <strong>the seeds of PMF</strong>. They showed those seeds at the DNC.<br><br><strong>Conditions:</strong> Complete a Trust &amp; Safety roadmap within 6 months. Provide data on repeat usage rates for non-event, everyday travel.</div>
+    </div>
+    <div class="debate-entry bear fade-in">
+      <div class="debate-speaker"><span class="debate-role-tag">🔴 THE BEAR</span><span class="debate-speaker-name">Bill Gurley 🩷</span></div>
+      <div class="debate-text">Marc's vision might be right. Honestly. But <strong>this deck doesn't support that vision.</strong> It's not a problem of vision — it's a problem of evidence.<br><br>Reasons for passing: (1) Zero hard metrics (2) Unrealistic $2.1B assumption (3) No Trust &amp; Safety strategy (4) Unresolved low-frequency transaction CAC structure.<br><br><strong>Bring me 3-month cohort data after the DNC and I'll reconsider.</strong> Weekly transaction growth rate, host re-listing rate, guest repeat usage rate — show me these three numbers.</div>
+    </div>
+    <div class="debate-entry wild fade-in">
+      <div class="debate-speaker"><span class="debate-role-tag">🃏 WILD CARD</span><span class="debate-speaker-name">Clayton Christensen 📘</span></div>
+      <div class="debate-text">AB&amp;B <strong>meets nearly all the conditions for disruptive innovation</strong> — targeting a low-end segment incumbents ignore, non-consumers as the target, a new value network, and a technology-enabled trajectory of improvement.<br><br>Two things will determine success or failure: (1) <strong>Maintaining "Share Culture" positioning vs. sliding into "Cheap Hotel"</strong> (2) <strong>Speed of the improvement trajectory</strong> — trust systems, quality control, and insurance must be built quickly to enable mainstream adoption.<br><br><strong>Conditions:</strong> Invest on the premise that "cultural sharing platform" positioning is maintained. If they market as "accommodation cheaper than hotels," I switch to pass.</div>
+    </div>
+  </div>
+
+  <!-- Final Verdicts -->
+  <div class="stage-label" style="margin-top: 2rem;">🏛️ Final Verdicts</div>
+  <div class="verdicts-grid">
+    <div class="verdict-card invest-v fade-in">
+      <div class="v-role">🟢 THE BULL</div>
+      <div class="v-name">Marc Andreessen 🔵</div>
+      <div class="v-decision">INVEST</div>
+      <div class="v-summary">The beginning of software eating the $60B hotel industry. A trust network as the foundation for an infinitely scalable platform.</div>
+    </div>
+    <div class="verdict-card dig-v fade-in">
+      <div class="v-role">🔴 THE BEAR</div>
+      <div class="v-name">Bill Gurley 🩷</div>
+      <div class="v-decision">DIG DEEPER</div>
+      <div class="v-summary">The vision is compelling but hard metrics are at zero. Will reconsider after reviewing 3-month cohort data.</div>
+    </div>
+    <div class="verdict-card invest-v fade-in">
+      <div class="v-role">🃏 WILD CARD</div>
+      <div class="v-name">Clayton Christensen 📘</div>
+      <div class="v-decision">INVEST</div>
+      <div class="v-summary">A rare case meeting textbook conditions for disruptive innovation. Contingent on maintaining "Share Culture" positioning.</div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- STAGE 4: COMPREHENSIVE REPORT -->
+<section id="stage4" class="stage-section">
+<div class="container">
+  <div class="stage-label">📊 Stage 4</div>
+  <div class="stage-title">Final Report</div>
+  <div class="stage-subtitle">Key insights and actionable guidance derived from the debate.</div>
+
+  <!-- 5 Key Insights -->
+  <div class="stage-label" style="margin-top: 1rem;">🔑 5 Key Insights</div>
+  <div style="margin-top: 1rem;">
+    <div class="insight fade-in">
+      <div class="insight-num">1</div>
+      <div class="insight-content">
+        <h4>"Timing Matters More Than Strategy"</h4>
+        <p>The 2008 financial crisis activated both sides of the marketplace simultaneously. The desire for extra income (hosts) and cost savings (guests) emerged at the same time. It was serendipitous rather than intentional, but it dramatically illustrates the importance of timing in startup success.</p>
+      </div>
+    </div>
+    <div class="insight fade-in">
+      <div class="insight-num">2</div>
+      <div class="insight-content">
+        <h4>"Positioning Determines Destiny"</h4>
+        <p>Going with "cheap alternative" leads to a quagmire of price competition and safety risks. Going with "cultural sharing platform" creates an independent category. This positioning decision will define AB&amp;B's trajectory for the next decade.</p>
+      </div>
+    </div>
+    <div class="insight fade-in">
+      <div class="insight-num">3</div>
+      <div class="insight-content">
+        <h4>"Vision Without Data Is Fiction"</h4>
+        <p>Projecting $2.1B while not disclosing current transaction volume is a serious red flag. Even for an Angel round, minimum traction data (daily transactions, conversion rates, repeat usage) must be presented to earn investor trust.</p>
+      </div>
+    </div>
+    <div class="insight fade-in">
+      <div class="insight-num">4</div>
+      <div class="insight-content">
+        <h4>"Trust Is a Solvable Engineering Problem"</h4>
+        <p>All panelists agreed that safety and trust challenges are solvable through engineering. The real problem is that the deck shows no indication the team is even aware of these issues. Absence of awareness is more dangerous than absence of capability.</p>
+      </div>
+    </div>
+    <div class="insight fade-in">
+      <div class="insight-num">5</div>
+      <div class="insight-content">
+        <h4>"A Designer-Led Team Is a Weapon, Not a Weakness"</h4>
+        <p>Counterintuitively, a platform built by two RISD designers could hold a UX competitive advantage. Clean design alleviates the anxiety created by Craigslist's ugly interface — "design = trust."</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider" style="margin: 3rem 0;"></div>
+
+  <!-- Questions for Founder -->
+  <div class="stage-label">❓ Questions for the Founder</div>
+
+  <div class="questions-section" style="margin-top: 1.5rem;">
+    <div class="questions-header">
+      <span class="q-emoji">🔵</span>
+      <h4>Questions from Marc Andreessen</h4>
+    </div>
+    <div class="question-item"><div class="q-num">01</div><div>What are booking trends in a "normal weekday" environment without events after the DNC? Is event dependency at 100%, or is there organic demand?</div></div>
+    <div class="question-item"><div class="q-num">02</div><div>What is the host re-listing rate (the percentage who list again after hosting once)?</div></div>
+    <div class="question-item"><div class="q-num">03</div><div>What services do you envision AB&amp;B offering beyond "lodging" five years from now?</div></div>
+    <div class="question-item"><div class="q-num">04</div><div>What is the engineering team expansion plan? Nathan alone cannot build a global marketplace.</div></div>
+    <div class="question-item"><div class="q-num">05</div><div>When the hotel industry strikes back (lobbying, regulation, proprietary platforms), what is your counter-strategy?</div></div>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-header">
+      <span class="q-emoji">🩷</span>
+      <h4>Questions from Bill Gurley</h4>
+    </div>
+    <div class="question-item"><div class="q-num">01</div><div>What are the exact cumulative transaction count and GMV to date? Be honest.</div></div>
+    <div class="question-item"><div class="q-num">02</div><div>What is the average CAC (guest) and average CAC (host) respectively?</div></div>
+    <div class="question-item"><div class="q-num">03</div><div>What is the guest repeat usage rate (booking two or more times)?</div></div>
+    <div class="question-item"><div class="q-num">04</div><div>How many disputes/complaints have there been and what is the resolution cost? What percentage of transactions have issues, and what is the per-incident cost?</div></div>
+    <div class="question-item"><div class="q-num">05</div><div>Show a detailed month-by-month fund deployment plan for the $500K. A 12-month cash flow table.</div></div>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-header">
+      <span class="q-emoji">📘</span>
+      <h4>Questions from Clayton Christensen</h4>
+    </div>
+    <div class="question-item"><div class="q-num">01</div><div>What do you believe is the real reason (Job-to-be-Done) that customers "hire" AB&amp;B?</div></div>
+    <div class="question-item"><div class="q-num">02</div><div>How do hotel chains (Marriott, Hilton) perceive this business? If they're ignoring it, that's a good sign.</div></div>
+    <div class="question-item"><div class="q-num">03</div><div>How do you plan to manage the "quality improvement trajectory" of the AB&amp;B experience?</div></div>
+    <div class="question-item"><div class="q-num">04</div><div>Is there a concrete roadmap for expanding from non-consumers to mainstream travelers?</div></div>
+    <div class="question-item"><div class="q-num">05</div><div>If you had to give up one of "affordable accommodation" or "cultural sharing," which would it be?</div></div>
+  </div>
+
+  <div class="divider" style="margin: 3rem 0;"></div>
+
+  <!-- Action Plans -->
+  <div class="stage-label">🎯 Action Plans — "IF I WERE YOU..."</div>
+
+  <div class="action-plan" style="margin-top: 1.5rem;">
+    <div class="action-plan-header"><h4>🔵 Marc Andreessen — "If I Were This Founder"</h4></div>
+    <div class="action-step fade-in">
+      <div class="step-num">1</div>
+      <div class="step-content"><h5>Build the Trust = Growth Formula (Month 1-2)</h5><p>Prioritize strengthening the review system, host verification, and guest profiles above all else. Rather than adding flashy features, answering "can I trust this person?" is the foundation of all growth.</p></div>
+    </div>
+    <div class="action-step fade-in">
+      <div class="step-num">2</div>
+      <div class="step-content"><h5>Break Free from Event Dependency (Month 3-6)</h5><p>Events are a good bootstrap but unsustainable. Generate weekday demand in SF, NYC, and LA. You need to become "travel accommodation," not "event accommodation."</p></div>
+    </div>
+    <div class="action-step fade-in">
+      <div class="step-num">3</div>
+      <div class="step-content"><h5>Hack Craigslist (Month 1-12)</h5><p>Use dual-posting functionality to absorb existing Craigslist hosts onto AB&amp;B. Borrow from an existing network to build your own.</p></div>
+    </div>
+    <div class="action-step fade-in">
+      <div class="step-num">4</div>
+      <div class="step-content"><h5>Brand the "Culture Story" (Month 1-12)</h5><p>Don't sell "cheaper than hotels" — sell "experiences you can't get at a hotel." Dan A's "It's about the ideas, the interactions, the people" is the perfect material.</p></div>
+    </div>
+  </div>
+
+  <div class="action-plan">
+    <div class="action-plan-header"><h4>🩷 Bill Gurley — "If I Were This Founder"</h4></div>
+    <div class="action-step fade-in">
+      <div class="step-num">1</div>
+      <div class="step-content"><h5>Build the Numbers, Right Now (Month 1)</h5><p>Create a 5-metric dashboard: daily bookings, guest conversion rate, host re-listing rate, average booking price, customer service volume/cost.</p></div>
+    </div>
+    <div class="action-step fade-in">
+      <div class="step-num">2</div>
+      <div class="step-content"><h5>Build Cohorts (Month 1-3)</h5><p>Track 3-month behavioral data cohorts for the first 500 guests. Repeat usage rate, referral rate, claim rate — these are your core weapons for Series A.</p></div>
+    </div>
+    <div class="action-step fade-in">
+      <div class="step-num">3</div>
+      <div class="step-content"><h5>Redesign the Take Rate (Month 3-6)</h5><p>Instead of a single 10% commission, split into a guest service fee + host fee. Splitting fees reduces perceived burden on each side while increasing the total take rate.</p></div>
+    </div>
+    <div class="action-step fade-in">
+      <div class="step-num">4</div>
+      <div class="step-content"><h5>Stretch $500K to 24 Months of Runway</h5><p>Not 12 months — 24 months of runway. Survive on $20K/month while securing room for more experimentation. Prove capital efficiency.</p></div>
+    </div>
+  </div>
+
+  <div class="action-plan">
+    <div class="action-plan-header"><h4>📘 Clayton Christensen — "If I Were This Founder"</h4></div>
+    <div class="action-step fade-in">
+      <div class="step-num">1</div>
+      <div class="step-content"><h5>Identify the Customer's Exact "Job" (Month 1-2)</h5><p>Conduct deep interviews with the first 100 guests + 50 hosts. "Why did you choose this?", "What was different from your expectations?", "Will you use it again?" — you need discovery, not assumptions.</p></div>
+    </div>
+    <div class="action-step fade-in">
+      <div class="step-num">2</div>
+      <div class="step-content"><h5>Clarify "Who This Is Not For" (Month 2-3)</h5><p>Business travelers and luxury tourists are not the current target. Focus on "price-sensitive + local experience seekers + adventurous travelers."</p></div>
+    </div>
+    <div class="action-step fade-in">
+      <div class="step-num">3</div>
+      <div class="step-content"><h5>Deliberately Design the "Improvement Trajectory" (Month 3-9)</h5><p>V1: Air mattress → V2: Private room → V3: Entire apartment → V4: Unique spaces. Absorb a new customer segment at each stage.</p></div>
+    </div>
+    <div class="action-step fade-in">
+      <div class="step-num">4</div>
+      <div class="step-content"><h5>Monitor Incumbent Reactions (Always)</h5><p>If Marriott and Hilton are ignoring you, that's a good sign (classic disruptive innovation). When they start responding seriously, it means you've already grown enough.</p></div>
+    </div>
+  </div>
+
+  <div class="divider" style="margin: 3rem 0;"></div>
+
+  <!-- Executive Summary -->
+  <div class="stage-label">📝 Executive Summary</div>
+  <div class="exec-summary" style="margin-top: 1rem;">
+    <p>
+      AirBed&amp;Breakfast is, as of 2008, <strong>a rare deal that meets the textbook conditions for disruptive innovation</strong>. It enters the $60B+ hotel industry as a software platform, in an ideal environment where the financial crisis activates both sides of the marketplace simultaneously.
+      <br><br>
+      <strong>Core Strengths:</strong> Targeting non-consumers in a massive market, infinite inventory at zero marginal cost, and the latent potential of two-sided network effects.
+      <br><br>
+      <strong>Core Risks:</strong> Complete absence of hard metrics, no mention of Trust &amp; Safety strategy, structural CAC challenges in low-frequency transactions, and a designer-centric team lacking scaling experience.
+      <br><br>
+      <strong>Investment Attractiveness:</strong> 2 of 3 panelists voted INVEST, 1 voted DIG DEEPER. The deck alone is insufficient — cohort data and a Trust roadmap must be reviewed before a final decision. In short, <strong>this is a classic early-stage deal where the vision is worth $100B but the evidence is worth $0</strong>.
+    </p>
+  </div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="epilogue">
+      After getting rejected 7 times with this deck, they ultimately got into YC S09, and at their 2020 IPO reached a market cap of $100B+. As Bill Gurley might put it, the company that "had no numbers to put into a spreadsheet" became one of Benchmark's biggest misses — an irony for the ages. Of course, hindsight is 20/20.
+    </div>
+    <p>VC Investment Committee Simulator · 15 Personas · Powered by AI</p>
+  </div>
+</footer>
+
+<script>
+// Scroll-based fade-in animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.vc-eval, .debate-entry, .insight, .action-step, .memo-card, .panel-card, .trigger-item, .verdict-card').forEach(el => {
+  el.classList.add('fade-in');
+  observer.observe(el);
+});
+
+// Smooth scroll for nav links
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+
+
+</body></html>

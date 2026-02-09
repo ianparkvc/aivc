@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VC IC Analysis — WeWork (2014)</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ww-gold: #c8a951;
+  --ww-gold-dim: #a08430;
+  --ww-dark: #1a1a1a;
+  --bull: #00c853;
+  --bear: #ff1744;
+  --wild: #ff9100;
+  --dig: #ffd600;
+  --bg: #0c0b0a;
+  --surface: #151413;
+  --surface2: #1e1d1b;
+  --text: #e5e2dc;
+  --text-dim: #918e87;
+  --accent: var(--ww-gold);
+  --border: rgba(200,169,81,0.08);
+  --border2: rgba(255,255,255,0.05);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.grain {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.container { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -30%; right: -20%;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(200,169,81,0.07) 0%, transparent 70%);
+  animation: drift 12s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -20%; left: -15%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(255,23,68,0.04) 0%, transparent 70%);
+  animation: drift 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  0% { transform: translate(0,0); }
+  100% { transform: translate(30px, -20px); }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(200,169,81,0.08);
+  border: 1px solid rgba(200,169,81,0.2);
+  border-radius: 100px;
+  font-size: 13px;
+  color: var(--ww-gold);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 32px;
+  animation: fadeIn 0.8s ease;
+}
+
+.caution-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  background: rgba(255,23,68,0.08);
+  border: 1px solid rgba(255,23,68,0.2);
+  border-radius: 100px;
+  font-size: 12px;
+  color: var(--bear);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  margin-left: 10px;
+}
+
+.hero h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  animation: fadeUp 1s ease;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, var(--ww-gold), #e8d48b, var(--ww-gold-dim));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero h1 .strike {
+  text-decoration: line-through;
+  text-decoration-color: var(--bear);
+  -webkit-text-fill-color: var(--text-dim);
+  background: none;
+  opacity: 0.4;
+}
+
+.hero-sub {
+  font-size: 18px;
+  color: var(--text-dim);
+  max-width: 640px;
+  animation: fadeUp 1s ease 0.2s both;
+  line-height: 1.7;
+}
+
+.hero-meta {
+  margin-top: 40px;
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  animation: fadeUp 1s ease 0.4s both;
+}
+
+.hero-meta-item { display: flex; flex-direction: column; }
+.hero-meta-item .label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+.hero-meta-item .value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--ww-gold);
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* STAGE */
+.stage-divider {
+  padding: 80px 0 40px;
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+}
+.stage-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ww-gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.stage-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+.stage-subtitle { color: var(--text-dim); font-size: 15px; }
+
+/* CARDS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 16px;
+  transition: border-color 0.3s;
+}
+.card:hover { border-color: rgba(200,169,81,0.12); }
+
+.card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.card-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.card-name { font-weight: 600; font-size: 16px; }
+.card-tagline { font-size: 13px; color: var(--text-dim); }
+
+.verdict {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 100px;
+  font-size: 13px; font-weight: 600; margin-bottom: 16px;
+}
+.verdict-invest { background: rgba(0,200,83,0.1); color: var(--bull); }
+.verdict-pass { background: rgba(255,23,68,0.1); color: var(--bear); }
+.verdict-dig { background: rgba(255,214,0,0.1); color: var(--dig); }
+
+.strengths, .concerns { margin-bottom: 12px; }
+.strengths h4, .concerns h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.strengths h4 { color: var(--bull); }
+.concerns h4 { color: var(--bear); }
+.strengths ul, .concerns ul { list-style: none; padding-left: 0; }
+.strengths li, .concerns li {
+  padding: 4px 0; font-size: 14px; color: var(--text-dim);
+  padding-left: 18px; position: relative;
+}
+.strengths li::before { content: '▲'; position: absolute; left: 0; font-size: 9px; color: var(--bull); top: 7px; }
+.concerns li::before { content: '▼'; position: absolute; left: 0; font-size: 9px; color: var(--bear); top: 7px; }
+
+.unique-take {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--text);
+  border-left: 3px solid var(--ww-gold);
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* DEBATE */
+.round { margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--border2); }
+.round-header {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; letter-spacing: 2px; color: var(--ww-gold);
+  margin-bottom: 24px; text-transform: uppercase;
+}
+
+.debate-entry {
+  margin-bottom: 24px; padding: 24px;
+  border-radius: 12px; border: 1px solid var(--border2);
+}
+.debate-entry.bull { border-left: 3px solid var(--bull); background: rgba(0,200,83,0.02); }
+.debate-entry.bear { border-left: 3px solid var(--bear); background: rgba(255,23,68,0.02); }
+.debate-entry.wild { border-left: 3px solid var(--wild); background: rgba(255,145,0,0.02); }
+
+.debate-role { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+.debate-role.bull-role { color: var(--bull); }
+.debate-role.bear-role { color: var(--bear); }
+.debate-role.wild-role { color: var(--wild); }
+.debate-speaker { font-weight: 600; font-size: 16px; margin-bottom: 12px; }
+.debate-text { font-size: 14px; color: var(--text-dim); line-height: 1.8; }
+.debate-text strong { color: var(--text); }
+
+/* FINAL VERDICTS */
+.final-verdict {
+  display: flex; align-items: center; gap: 16px;
+  padding: 20px 24px; background: var(--surface);
+  border: 1px solid var(--border2); border-radius: 12px; margin-bottom: 12px;
+}
+.fv-emoji { font-size: 28px; flex-shrink: 0; }
+.fv-name { font-weight: 600; font-size: 15px; }
+.fv-verdict { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; }
+.fv-reason { font-size: 14px; color: var(--text-dim); }
+
+/* INSIGHTS */
+.insight-item { padding: 24px 0; border-bottom: 1px solid var(--border2); }
+.insight-num {
+  font-family: 'Instrument Serif', serif;
+  font-size: 32px; color: var(--ww-gold); opacity: 0.35; margin-bottom: 4px;
+}
+.insight-title { font-weight: 600; font-size: 16px; margin-bottom: 8px; }
+.insight-desc { font-size: 14px; color: var(--text-dim); line-height: 1.7; }
+
+/* QUESTIONS */
+.q-section { margin-bottom: 32px; }
+.q-section-header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--border2);
+}
+.q-section-header .emoji { font-size: 20px; }
+.q-section-header .name { font-weight: 600; }
+.q-list { list-style: none; counter-reset: q; }
+.q-list li {
+  counter-increment: q; padding: 10px 0; padding-left: 32px;
+  position: relative; font-size: 14px; color: var(--text-dim); line-height: 1.6;
+}
+.q-list li::before {
+  content: counter(q); position: absolute; left: 0;
+  font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  color: var(--ww-gold); background: rgba(200,169,81,0.08);
+  width: 22px; height: 22px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center; top: 11px;
+}
+
+/* ACTION PLAN */
+.action-plan {
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: 12px; padding: 28px; margin-bottom: 20px;
+}
+.action-plan h4 { font-size: 16px; margin-bottom: 16px; }
+.action-step { display: flex; gap: 14px; margin-bottom: 14px; }
+.step-num {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: rgba(200,169,81,0.08); color: var(--ww-gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 13px;
+  font-weight: 600; flex-shrink: 0; margin-top: 2px;
+}
+.step-text { font-size: 14px; color: var(--text-dim); line-height: 1.6; }
+.step-text strong { color: var(--text); }
+
+/* EXEC SUMMARY */
+.exec-summary {
+  background: linear-gradient(135deg, rgba(200,169,81,0.06), rgba(255,23,68,0.04));
+  border: 1px solid rgba(200,169,81,0.15);
+  border-radius: 16px; padding: 40px; margin: 40px 0 80px;
+}
+.exec-summary h3 { font-family: 'Instrument Serif', serif; font-size: 24px; margin-bottom: 16px; }
+.exec-summary p { font-size: 15px; line-height: 1.8; color: var(--text-dim); }
+
+/* DEAL MEMO */
+.deal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.deal-item { background: var(--surface); border: 1px solid var(--border2); border-radius: 10px; padding: 20px; }
+.deal-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-dim); margin-bottom: 8px; }
+.deal-value { font-size: 14px; font-weight: 400; line-height: 1.6; }
+
+.trigger-box {
+  background: rgba(255,23,68,0.04); border: 1px solid rgba(255,23,68,0.12);
+  border-radius: 12px; padding: 24px; margin-top: 24px;
+}
+.trigger-box h4 { color: var(--bear); font-size: 14px; margin-bottom: 12px; }
+.trigger-box li { font-size: 14px; color: var(--text-dim); padding: 4px 0; }
+
+/* PANEL */
+.panel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.panel-card { border-radius: 12px; padding: 24px; text-align: center; }
+.panel-card.bull-panel { background: rgba(0,200,83,0.04); border: 1px solid rgba(0,200,83,0.15); }
+.panel-card.bear-panel { background: rgba(255,23,68,0.04); border: 1px solid rgba(255,23,68,0.15); }
+.panel-card.wild-panel { background: rgba(255,145,0,0.04); border: 1px solid rgba(255,145,0,0.15); }
+.panel-role { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+.panel-card.bull-panel .panel-role { color: var(--bull); }
+.panel-card.bear-panel .panel-role { color: var(--bear); }
+.panel-card.wild-panel .panel-role { color: var(--wild); }
+.panel-name { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.panel-reason { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+
+/* HINDSIGHT BOX */
+.hindsight {
+  background: rgba(255,23,68,0.03);
+  border: 1px solid rgba(255,23,68,0.1);
+  border-radius: 14px;
+  padding: 32px;
+  margin: 40px 0;
+  position: relative;
+  overflow: hidden;
+}
+.hindsight::before {
+  content: '⚠️';
+  position: absolute;
+  top: -20px; right: -10px;
+  font-size: 100px;
+  opacity: 0.05;
+}
+.hindsight h4 {
+  color: var(--bear);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+.hindsight p { font-size: 14px; color: var(--text-dim); line-height: 1.7; }
+
+.team-grid { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+.team-member { padding: 8px 16px; background: var(--surface2); border-radius: 8px; font-size: 14px; }
+.team-member strong { color: var(--ww-gold); }
+
+.footer {
+  text-align: center; padding: 60px 0; color: var(--text-dim);
+  font-size: 13px; border-top: 1px solid var(--border2);
+}
+
+@media (max-width: 768px) {
+  .deal-grid, .panel-grid { grid-template-columns: 1fr; }
+  .hero-meta { flex-direction: column; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<div class="container">
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div>
+    <span class="hero-badge">🏛️ INVESTMENT COMMITTEE SIMULATION</span>
+    <span class="caution-badge">⚠️ CAUTIONARY TALE</span>
+  </div>
+  <h1><span>WeWork</span><br><span class="strike">$47B → $0</span></h1>
+  <p class="hero-sub">"Space as a Service" — The startup with the most spectacular rise and the most devastating collapse in history. If 15 VCs had analyzed the 2014 pitch deck, could they have foreseen the disaster?</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="label">Company</span>
+      <span class="value">WeWork</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Stage</span>
+      <span class="value">Series D–E (2014)</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Founded</span>
+      <span class="value">2010 NYC</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Locations</span>
+      <span class="value">20</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Members</span>
+      <span class="value">15,000 → 40K+</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Revenue</span>
+      <span class="value">$628M (run rate)</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STAGE 1 ═══════════ -->
+<section class="stage-divider">
+  <div class="stage-number">📋 Stage 1</div>
+  <h2 class="stage-title">Deal Memo Extraction</h2>
+  <p class="stage-subtitle">Extracting structured investment information from the pitch deck</p>
+</section>
+
+<h3 style="font-family:'Instrument Serif',serif; font-size:24px; margin:32px 0 20px;">Deal Structure</h3>
+
+<div class="deal-grid">
+  <div class="deal-item">
+    <div class="deal-label">Problem</div>
+    <div class="deal-value">Rapid growth of millennial independent workers (freelancers, small businesses). Traditional commercial real estate requires long-term leases, high upfront costs, and offers no flexibility. "How we work" is changing, but "where we work" hasn't.</div>
+  </div>
+  <div class="deal-item">
+    <div class="deal-label">Solution</div>
+    <div class="deal-value">"Space as a Service" — Flexible membership-based shared offices. Workspaces combining productivity and design. Community + networking value proposition. 25% cost savings compared to traditional leases.</div>
+  </div>
+  <div class="deal-item">
+    <div class="deal-label">Business Model</div>
+    <div class="deal-value">Secure space through long-term leases (10-15 years) → Renovate → Resell as short-term memberships (monthly). Lease arbitrage + member density optimization. Revenue: memberships + ancillary services.</div>
+  </div>
+  <div class="deal-item">
+    <div class="deal-label">Stage</div>
+    <div class="deal-value">Series D-E stage (2014). Operating 20 locations. Revenue run rate $628M. Revenue + EBITDA growth charts presented. Entering rapid expansion phase.</div>
+  </div>
+</div>
+
+<h3 style="font-family:'Instrument Serif',serif; font-size:24px; margin:32px 0 20px;">Key Metrics</h3>
+
+<div class="deal-grid">
+  <div class="deal-item">
+    <div class="deal-label">Market Size</div>
+    <div class="deal-value">TAM: Independent workers — 45 million (33%) in 2014, projected 60 million (40%) by 2020<br>Global commercial real estate market $3.3T<br>SOM: Millennial creative/tech workers</div>
+  </div>
+  <div class="deal-item">
+    <div class="deal-label">Traction</div>
+    <div class="deal-value">15,000 → 40,000+ members (accelerating growth curve)<br>20 locations (NYC-based)<br>Revenue run rate $628M<br>Attempting EBITDA positive inflection<br>Top-line acceleration + rising revenue per member</div>
+  </div>
+  <div class="deal-item">
+    <div class="deal-label">Value Prop</div>
+    <div class="deal-value">25% cost savings vs. traditional office leases<br>Membership cost < standard lease (rent + upfront costs + office expenses + management fees)<br>"The only global, well-capitalized Space as a Service provider"</div>
+  </div>
+  <div class="deal-item">
+    <div class="deal-label">Ask</div>
+    <div class="deal-value">Not explicitly stated (this deck is from 2014).<br>Historically: 2014 $355M Series D @ $5B valuation. Subsequently surged rapidly to $47B.</div>
+  </div>
+</div>
+
+<h3 style="font-family:'Instrument Serif',serif; font-size:24px; margin:32px 0 20px;">Team</h3>
+<div class="team-grid">
+  <div class="team-member"><strong>Adam Neumann</strong> — Co-Founder & CEO (Israeli-born, charismatic leader)</div>
+  <div class="team-member"><strong>Miguel McKelvey</strong> — Co-Founder & Chief Creative Officer</div>
+</div>
+
+<h3 style="font-family:'Instrument Serif',serif; font-size:24px; margin:32px 0 20px;">Competition & Differentiation</h3>
+<div class="card">
+  <p style="font-size:14px; color:var(--text-dim);">
+    <strong style="color:var(--text)">Regus/IWG</strong> — Largest global player, but corporate/sterile, no community<br>
+    <strong style="color:var(--text)">Small-scale coworking</strong> — Locally operated independents, unable to scale<br>
+    <strong style="color:var(--text)">Traditional leases</strong> — Long-term contracts, inflexible, high upfront costs<br><br>
+    <strong style="color:var(--ww-gold)">WeWork's differentiation:</strong> "The only global, well-capitalized" Space as a Service provider. Combining design + community + brand. Targeting millennials. 25% cost savings. Claims of network effects (business connections between members).
+  </p>
+</div>
+
+<div class="trigger-box">
+  <h4>🚨 Debate Triggers — Key Issues to Address</h4>
+  <ul style="list-style:none; padding:0;">
+    <li>• Is it a "tech company" or a "real estate company"? — The fundamental valuation question</li>
+    <li>• Long-term lease liabilities vs. short-term membership revenue — Structural risk during economic downturns</li>
+    <li>• Unit economics: How many months to breakeven per location? What are the margins at mature locations?</li>
+    <li>• Are "community" and "network effects" real or just marketing?</li>
+    <li>• The gap between Adam Neumann's "vision" and actual execution</li>
+    <li>• A structure where losses grow with expansion — When will EBITDA turn positive?</li>
+    <li>• Why does Regus not get a tech valuation while WeWork does?</li>
+  </ul>
+</div>
+
+<h3 style="font-family:'Instrument Serif',serif; font-size:24px; margin:40px 0 20px;">🎭 Debate Panel Selection</h3>
+
+<div class="panel-grid">
+  <div class="panel-card bull-panel">
+    <div class="panel-role">🟢 The Bull</div>
+    <div class="panel-name">Marc Andreessen 🔵</div>
+    <div class="panel-reason">"Software is eating real estate." The VC most likely to view WeWork favorably from the lens of disrupting legacy industries.</div>
+  </div>
+  <div class="panel-card bear-panel">
+    <div class="panel-role">🔴 The Bear</div>
+    <div class="panel-name">Bill Gurley 🩷</div>
+    <div class="panel-reason">The master of unit economics and valuation discipline. The sharpest mind to dissect the long-term lease / short-term revenue mismatch.</div>
+  </div>
+  <div class="panel-card wild-panel">
+    <div class="panel-role">🃏 Wild Card</div>
+    <div class="panel-name">Peter Thiel 🟣</div>
+    <div class="panel-reason">"Is this a real monopoly?" — The one to fundamentally question WeWork's moat through the Zero to One lens.</div>
+  </div>
+</div>
+
+<!-- ═══════════ STAGE 2 ═══════════ -->
+<section class="stage-divider">
+  <div class="stage-number">🧠 Stage 2</div>
+  <h2 class="stage-title">10-VC Evaluation</h2>
+  <p class="stage-subtitle">Each VC Guru's independent investment assessment</p>
+</section>
+
+<!-- THIEL -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(128,0,255,0.08);">🟣</div>
+    <div>
+      <div class="card-name">Peter Thiel — Zero to One Pioneer</div>
+      <div class="card-tagline">"Competition is for losers"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-pass">🔴 PASS</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>The "Space as a Service" framing is intriguing. The attempt to redefine a category has merit in itself.</li>
+      <li>The millennial independent worker trend is real. The macro direction is correct.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>This is not a monopoly. Regus is already doing the same business, and anyone can lease a building and open a coworking space. There are no barriers to entry.</li>
+      <li>"Community" is not a moat. When you move offices, the community changes too. Not comparable to Facebook's social graph.</li>
+      <li>This is 1-to-n, not 0-to-1. It's merely a more polished version of the existing coworking concept.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"Does calling it 'Space as a Service' make it a tech company? That's like saying Domino's becomes a SaaS company if you call it 'Pizza as a Service.' Let's apply the monopoly test — if WeWork disappeared, where would members go? To Regus or another coworking space. This isn't a monopoly; it's a brand premium. And a brand premium doesn't justify a 10x valuation."</div>
+</div>
+
+<!-- ANDREESSEN -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(0,100,255,0.08);">🔵</div>
+    <div>
+      <div class="card-name">Marc Andreessen — Software is Eating the World</div>
+      <div class="card-tagline">"It's time."</div>
+    </div>
+  </div>
+  <div class="verdict verdict-dig">🟡 DIG DEEPER</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>The macro trend is perfect. Independent workers growing from 30% to 40%, remote work increasing, demand for flexible space exploding. The timing is right.</li>
+      <li>$628M revenue run rate is a real business. This isn't slides — it's reality. And the growth curve is accelerating.</li>
+      <li>Disruption potential in traditional real estate. 0.02% market share of a $3.3T market — still very early.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>To say "software is eating real estate"... where's the software component? The core is physical space operations.</li>
+      <li>Operating on real estate margins (10-20%) while receiving tech valuations (70-80% margins). This disconnect is problematic.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"To be candid, this isn't the type of deal I typically invest in. There's no software leverage. But Adam Neumann's vision and execution speed are impressive. The problem is that once you admit this isn't a 'software company,' the valuation drops to Regus levels."</div>
+</div>
+
+<!-- GURLEY -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(255,105,180,0.08);">🩷</div>
+    <div>
+      <div class="card-name">Bill Gurley — The Unit Economics Master</div>
+      <div class="card-tagline">"All Revenue is Not Created Equal"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-pass">🔴 PASS</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>Revenue growth rate is impressive. If accelerating from a $628M run rate, market demand clearly exists.</li>
+      <li>A clear customer value proposition of 25% cost savings. This is "must have," not "nice to have."</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>Structural flaw in unit economics. 10-15 year long-term lease liabilities vs. monthly membership revenue. In a recession, members leave but rent keeps coming due. This isn't leverage — it's a ticking time bomb.</li>
+      <li>The EBITDA chart is suspicious. What's their definition of "EBITDA"? Are they using made-up metrics like WeWork's infamous "Community-Adjusted EBITDA"?</li>
+      <li>CapEx explodes with expansion. Opening one new location costs tens of millions in renovation and deposits. No matter how high the revenue, cash is bleeding out.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"Look at this chart. They claim revenue is going up and EBITDA is going up, but they've left out the key part — what about after CapEx? What about Free Cash Flow? If you classify new location costs as 'investment,' EBITDA looks great. But cash is vanishing. This is the exact same pattern I warned about with Uber — Growth at all costs. Except Uber had network effects, and WeWork doesn't."</div>
+</div>
+
+<!-- ELAD GIL -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(139,90,43,0.08);">🟤</div>
+    <div>
+      <div class="card-name">Elad Gil — The High Growth Handbook</div>
+      <div class="card-tagline">"Market comes first"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-dig">🟡 DIG DEEPER</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>Market timing is excellent. The independent worker trend is structural and irreversible.</li>
+      <li>GTM is clear — started in NYC, expanding city by city, replicating to adjacent cities. There's a playbook.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>Scalability and scaling costs are proportional. Unlike software, new city = new building lease = new capital deployment. Marginal costs don't decrease.</li>
+      <li>Adam Neumann's vision is too expansive. From "Space as a Service" to residential (WeLive), education (WeGrow)? Signs of losing focus.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"From the High Growth Handbook perspective, WeWork's biggest question is: 'Do unit economics improve as you scale?' In SaaS, margins improve as customers increase. In WeWork's case, as customers increase... you need to lease more buildings. This isn't scaling — it's the illusion of scaling."</div>
+</div>
+
+<!-- FRED WILSON -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(0,200,83,0.08);">🟢</div>
+    <div>
+      <div class="card-name">Fred Wilson — Guardian of Network Effects</div>
+      <div class="card-tagline">"Network effects are the ultimate moat"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-pass">🔴 PASS</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>If WeWork's claimed "member-to-member networking" actually works, it could become an interesting network.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>There are no network effects. More WeWork members don't improve the existing member experience. Opening an LA location adds no value for an NYC member.</li>
+      <li>Switching costs are virtually zero. If a new coworking space opens next door, you can move in a month. There's no lock-in.</li>
+      <li>This isn't a community business — it's a real estate leasing business with "community" marketing layered on top.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"I invested in Twitter, Etsy, and Coinbase because of network effects. A virtuous cycle where users attract more users. I tried to find that in WeWork, but I can't. Does one more member make my desk better? No. If anything, the lounge gets more crowded. This is closer to reverse network effects."</div>
+</div>
+
+<!-- ARJUN SETHI -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(30,30,30,0.2);">⚫</div>
+    <div>
+      <div class="card-name">Arjun Sethi — Data Doesn't Lie</div>
+      <div class="card-tagline">"Show me the data"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-pass">🔴 PASS</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>Member growth curve is impressive. Accelerating in a J-curve pattern. Demonstrates that market demand is real.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>No retention data. How many months does the average member stay? What's the churn rate? Without these numbers, LTV is impossible to calculate.</li>
+      <li>No cohort analysis. What's the profitability difference between early locations vs. recent ones? What are the margins at mature locations?</li>
+      <li>"Revenue run rate" vs. actual recognized revenue. Run rate can be a vanity metric.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"If I ran this deck through Tribe Capital's Magic 8-Ball, it would flash red. They show growth data but hide retention; they show revenue but offer no cohort-level analysis. Good companies show all their data. If they're hiding data — that hidden data is the most important."</div>
+</div>
+
+<!-- REID HOFFMAN -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(0,120,215,0.08);">🔷</div>
+    <div>
+      <div class="card-name">Reid Hoffman — The Father of Blitzscaling</div>
+      <div class="card-tagline">"Speed is strategy"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-dig">🟡 DIG DEEPER</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>Expansion speed is impressive. 20 locations in 4 years, accelerating. The blitzscaling mindset is there.</li>
+      <li>There is some WTA (winner-take-all) potential — the coworking brand with the most cities can monopolize enterprise clients.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>Blitzscaling only makes sense in markets with network effects. WeWork? Expanding faster doesn't deepen the moat.</li>
+      <li>Physical expansion has speed limits. Software can add a million users in a day; opening even one building takes much longer.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"The core premise of blitzscaling is: 'Does speed prevent competitors from entering?' At LinkedIn, that was true — if you reach the professional network first, followers can't catch up. Does rapid expansion at WeWork block competitors? No. I can lease a building and open a coworking space next door. In a market where speed doesn't create a moat, blitzscaling is just 'fast cash burning.'"</div>
+</div>
+
+<!-- SAM ALTMAN -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(0,180,180,0.08);">🌐</div>
+    <div>
+      <div class="card-name">Sam Altman — Think Bigger</div>
+      <div class="card-tagline">"Can it impact a billion people?"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-dig">🟡 DIG DEEPER</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>The vision is large enough. A mission to "change how people work." A market of 60 million independent workers.</li>
+      <li>Adam Neumann's ambition and energy are at the top-tier founder level.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>The vision and business model don't align. A mission to "change the world" is trapped inside a model of "building lease arbitrage."</li>
+      <li>No technological innovation. The most successful YC companies had technical leverage. WeWork has none.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"What I learned at YC: The best founders find technical leverage. Airbnb connected idle assets — 'spare rooms' — through software. WeWork 'leases buildings and sells them in slices.' One is a platform; the other is a middleman. That difference should be reflected in the valuation."</div>
+</div>
+
+<!-- GARRY TAN -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(255,200,0,0.08);">🟡</div>
+    <div>
+      <div class="card-name">Garry Tan — Anti-Mimetic Investing</div>
+      <div class="card-tagline">"Look where others don't"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-pass">🔴 PASS</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>They caught the millennial workstyle trend early. Good market instinct.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>This is the exact opposite of anti-mimetic investing. Everyone is euphoric about WeWork — this is the textbook definition of mimetic desire. A warning sign.</li>
+      <li>Founder-market fit is shaky. Adam Neumann is neither a real estate expert nor a tech expert. All vision, no depth.</li>
+      <li>The "We" branding (WeWork, WeLive, WeGrow) — this isn't focus, it's ego expansion.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"I've seen thousands of startups at YC. The most dangerous founder type is 'grand vision, no moat.' WeWork's Adam Neumann is precisely that type. Coinbase's Brian Armstrong had vision and execution in alignment. WeWork is vision 100, moat 0."</div>
+</div>
+
+<!-- NAVAL -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(100,150,150,0.08);">🧘</div>
+    <div>
+      <div class="card-name">Naval Ravikant — Specific Knowledge + Leverage</div>
+      <div class="card-tagline">"Is there leverage in this structure?"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-pass">🔴 PASS</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>Scaling through labor leverage (employees) and capital leverage (leases). Traditional, but it works.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>No code leverage, no media leverage. WeWork has no assets that generate money while they sleep.</li>
+      <li>This is a "labor x capital" model — marginal costs don't decrease, and there's no compounding effect. The cost of the 100th location is the same as the 1st.</li>
+      <li>What is Adam Neumann's "specific knowledge"? Real estate operations? Community building? These are substitutable skills.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"The source of wealth is specific knowledge x leverage. WeWork has no code leverage (build once, replicate infinitely) and no media leverage (content that generates revenue). What's left is labor leverage and capital leverage — the oldest and most inefficient forms of leverage. Receiving a tech valuation on this model is the market's delusion."</div>
+</div>
+
+
+<!-- ═══════════ STAGE 3 ═══════════ -->
+<section class="stage-divider">
+  <div class="stage-number">🔥 Stage 3</div>
+  <h2 class="stage-title">Investment Committee Debate</h2>
+  <p class="stage-subtitle">Marc Andreessen 🔵 vs Bill Gurley 🩷 vs Peter Thiel 🟣 — 5 Rounds</p>
+</section>
+
+<!-- ROUND 1 -->
+<div class="round">
+  <div class="round-header">Round 1 — The Big Picture and Opening Positions</div>
+
+  <div class="debate-entry bull">
+    <div class="debate-role bull-role">🟢 THE BULL</div>
+    <div class="debate-speaker">Marc Andreessen 🔵</div>
+    <div class="debate-text">
+      All right, let me start. <strong>Everyone says "this is just real estate." But Airbnb was "just air mattresses" at first too.</strong><br><br>
+      Let's focus on what matters. <strong>The $3.3 trillion commercial real estate market has seen zero innovation in 100 years.</strong> 10-15 year long-term leases, brokerage fees, inflexible structures. WeWork is the first large-scale player bringing Uber-like flexibility to this market.<br><br>
+      Member growth is a hockey stick. Accelerating from 15,000 to 40,000+. <strong>Revenue $628M run rate in 4 years</strong> — this is faster growth than most SaaS unicorns. "Software is eating real estate" is not a metaphor — it's reality.<br><br>
+      And <strong>enterprise clients</strong> are coming. It's freelancer-focused now, but large corporations like IBM and Samsung are starting to demand flexible office space. That's the game changer.
+    </div>
+  </div>
+
+  <div class="debate-entry bear">
+    <div class="debate-role bear-role">🔴 THE BEAR</div>
+    <div class="debate-speaker">Bill Gurley 🩷</div>
+    <div class="debate-text">
+      Marc, <strong>don't make the Airbnb comparison.</strong> Airbnb doesn't own any assets. It's a platform connecting idle assets — spare rooms. WeWork <strong>directly signs long-term leases on buildings, renovates them, and operates them.</strong> That's not a platform; that's an operator.<br><br>
+      Let's look at the numbers. <strong>WeWork's business model is fundamentally a duration mismatch:</strong><br><br>
+      <strong>Liability side:</strong> 10-15 year long-term leases = billions of dollars in fixed annual costs<br>
+      <strong>Revenue side:</strong> Monthly memberships = cancellable within a month during a downturn<br><br>
+      This is structurally identical to a bank's maturity mismatch. <strong>Except banks have deposit insurance, and WeWork doesn't.</strong> When a recession hits: member attrition → empty space → rent keeps coming due → cash burn → bankruptcy. It's just a matter of time.
+    </div>
+  </div>
+
+  <div class="debate-entry wild">
+    <div class="debate-role wild-role">🃏 WILD CARD</div>
+    <div class="debate-speaker">Peter Thiel 🟣</div>
+    <div class="debate-text">
+      You've both raised important points. But <strong>the most fundamental question remains unasked — is WeWork a monopoly?</strong><br><br>
+      Let me apply my framework. The four characteristics of a monopoly: <strong>1) Proprietary technology 2) Network effects 3) Economies of scale 4) Branding.</strong><br><br>
+      WeWork?<br>
+      1) Proprietary technology: <strong>None.</strong> Interior design and community management.<br>
+      2) Network effects: <strong>None.</strong> More members don't make my desk better.<br>
+      3) Economies of scale: <strong>Works in reverse.</strong> Fixed costs (leases) grow proportionally with expansion.<br>
+      4) Branding: <strong>Arguably yes.</strong> But this alone can't justify a 10x premium.<br><br>
+      <strong>Conclusion: 0.5 out of 4. This isn't a monopoly — it's a "successful real estate company."</strong> Regus trades at a P/E of 15. Why should WeWork command 100?
+    </div>
+  </div>
+</div>
+
+<!-- ROUND 2 -->
+<div class="round">
+  <div class="round-header">Round 2 — Drilling into Specifics with Data and Analogies</div>
+
+  <div class="debate-entry bull">
+    <div class="debate-role bull-role">🟢 THE BULL</div>
+    <div class="debate-speaker">Marc Andreessen 🔵</div>
+    <div class="debate-text">
+      Peter, <strong>the Regus comparison is unfair.</strong> Regus is a company that "rents out empty offices." WeWork is a company that "redesigns the work experience." If you compare Amazon to Walmart, the same logic applies — but Amazon received a tech valuation.<br><br>
+      <strong>Why? Because of data and platform.</strong> WeWork can go there too:<br>
+      — Data on 40,000 members: what spaces they prefer, what services they use, what hours they're active<br>
+      — SaaS products can be built on top of this data: space booking software, member networking app, HR solutions<br>
+      — Offering a "Space as a Service API" to enterprise clients would make it a true platform<br><br>
+      Bill, your duration mismatch concern is valid. <strong>But if enterprise clients sign 2-3 year contracts, that mismatch narrows.</strong> It's freelancer-focused now, but the direction is Enterprise.
+    </div>
+  </div>
+
+  <div class="debate-entry bear">
+    <div class="debate-role bear-role">🔴 THE BEAR</div>
+    <div class="debate-speaker">Bill Gurley 🩷</div>
+    <div class="debate-text">
+      Marc, <strong>"could go there" and "is going there" are different things.</strong> Is there a software platform strategy in this deck? No. It says "Space as a Service," not "Software as a Service."<br><br>
+      <strong>Let's get into specific numbers.</strong> Reverse-engineering the unit economics of a single WeWork location:<br><br>
+      — Average NYC rent: $60-80/sqft/year<br>
+      — One WeWork location: ~50,000 sqft → annual lease $3-4M<br>
+      — Renovation: $5-10M (CapEx)<br>
+      — Membership revenue: $450-600/desk/month, 200 desks → $1.1-1.4M/year (at 100% occupancy)<br><br>
+      <strong>Even at 100% occupancy, it barely covers rent.</strong> What about renovation CapEx, labor, marketing, and HQ overhead? <strong>Each location takes 3-4 years to break even, and 7-10 years for CapEx payback.</strong> What happens if a recession hits in between?<br><br>
+      And "Enterprise"? Companies use WeWork <strong>for flexibility, not cost savings.</strong> When a downturn comes, they'll use that flexibility to — that's right — <strong>leave.</strong>
+    </div>
+  </div>
+
+  <div class="debate-entry wild">
+    <div class="debate-role wild-role">🃏 WILD CARD</div>
+    <div class="debate-speaker">Peter Thiel 🟣</div>
+    <div class="debate-text">
+      Let me add one thing to Bill's numbers. <strong>Why is WeWork getting a 10x valuation multiple over Regus when they're in the same business?</strong><br><br>
+      The answer is simple: <strong>Adam Neumann's storytelling.</strong> "Space as a Service," "millennials," "community," "elevate the world's consciousness" — this isn't a business model, it's a religion.<br><br>
+      Let's go back to Rene Girard. <strong>Investors are mimicking each other.</strong> SoftBank invests → other VCs invest → valuation rises → "See, the valuation went up" becomes the justification for the next round. <strong>This isn't value creation — it's a mimetic bubble.</strong><br><br>
+      Marc, for your "Amazon vs. Walmart" analogy to hold, <strong>WeWork would actually need to pivot to data and software.</strong> There's no evidence of that in this deck. All we see are pretty interior photos.
+    </div>
+  </div>
+</div>
+
+<!-- ROUND 3 -->
+<div class="round">
+  <div class="round-header">Round 3 — Deep Exchanges</div>
+
+  <div class="debate-entry bull">
+    <div class="debate-role bull-role">🟢 THE BULL</div>
+    <div class="debate-speaker">Marc Andreessen 🔵</div>
+    <div class="debate-text">
+      Fine, I'll take Peter's and Bill's attacks head-on. <strong>You're both right. Today's WeWork is not a monopoly, and the unit economics are unproven.</strong><br><br>
+      But I invest in <strong>"what it can become," not "what it is now."</strong> When I invested in Airbnb, it was "air mattress rental." When I invested in Netscape, it was "why would anyone pay for a browser?"<br><br>
+      If WeWork <strong>executes a tech transformation:</strong><br>
+      1) Space operations → Space operations OS (licensed to other building owners)<br>
+      2) Member data → B2B SaaS products<br>
+      3) Enterprise clients → Stable revenue from long-term contracts<br><br>
+      If all three materialize, it becomes a <strong>real platform business.</strong> The problem is... honestly, this deck contains no roadmap for that.<br><br>
+      <strong>I'm revising my position: not INVEST, but DIG DEEPER.</strong> I need to meet Adam and hear his "tech transformation plan."
+    </div>
+  </div>
+
+  <div class="debate-entry bear">
+    <div class="debate-role bear-role">🔴 THE BEAR</div>
+    <div class="debate-speaker">Bill Gurley 🩷</div>
+    <div class="debate-text">
+      Marc, <strong>it's wise that you revised your position.</strong> Because what this deck actually shows is not a "tech company" but a <strong>"very fast-growing real estate operating company."</strong><br><br>
+      Let me flag one more thing. Look at this growth chart — <strong>they claim Revenue and EBITDA are both growing</strong>, but I'm suspicious of their EBITDA definition. Remember the <strong>"Community-Adjusted EBITDA"</strong> that WeWork later invented? Strip out marketing costs, strip out building opening costs, basically strip out all costs to manufacture "profit."<br><br>
+      This is the same playbook as <strong>Enron's "Mark-to-Market accounting."</strong> Distorting reality through numbers.<br><br>
+      And finally, I completely agree with Peter's point about a <strong>"mimetic bubble."</strong> At $5B in 2014, the next round will be $10B, then $20B... Once you get on this valuation escalator, <strong>the problem is when you have to get off.</strong> And that time always comes.
+    </div>
+  </div>
+
+  <div class="debate-entry wild">
+    <div class="debate-role wild-role">🃏 WILD CARD</div>
+    <div class="debate-speaker">Peter Thiel 🟣</div>
+    <div class="debate-text">
+      Marc raised an interesting point — <strong>"What if they license the space operations OS?"</strong> That's worth thinking about. If WeWork didn't lease buildings directly but instead <strong>sold the WeWork brand and operating software to building owners as a franchise model?</strong><br><br>
+      Then it becomes an asset-light model, the duration mismatch disappears, and real software margins become possible.<br><br>
+      But — <strong>Adam Neumann will never go in this direction.</strong> Why? Because he said "I'm going to change the world," not "I'm going to sell software." His ego is invested in "filling up buildings," not "licensing to others."<br><br>
+      <strong>That's the core risk — the founder's ego is blocking business model optimization.</strong> WeWork is a company where Adam Neumann's worldview dictates strategy. And that worldview is "bigger, faster, more." Not unit economics or moat-building.
+    </div>
+  </div>
+</div>
+
+<!-- ROUND 4 -->
+<div class="round">
+  <div class="round-header">Round 4 — Converging on the Core Issues</div>
+
+  <div class="debate-entry bull">
+    <div class="debate-role bull-role">🟢 THE BULL</div>
+    <div class="debate-speaker">Marc Andreessen 🔵</div>
+    <div class="debate-text">
+      Peter, your founder risk analysis is sharp. <strong>But a founder's ego isn't always a bad thing.</strong> Steve Jobs' ego built Apple. Elon Musk's ego built SpaceX.<br><br>
+      The question is the <strong>direction</strong> of the ego. Jobs' ego was directed toward "the best product." <strong>Where is Neumann's ego directed?</strong><br><br>
+      Honestly... <strong>a real estate company whose mission is to "elevate the world's consciousness"</strong> is unsettling. That's not vision — it's closer to delusion of grandeur.<br><br>
+      My final position: <strong>The market opportunity is real. The independent worker trend, demand for flexible space — these are structural shifts.</strong> But is WeWork the optimal vehicle to capture that opportunity? <strong>I'm not convinced.</strong>
+    </div>
+  </div>
+
+  <div class="debate-entry bear">
+    <div class="debate-role bear-role">🔴 THE BEAR</div>
+    <div class="debate-speaker">Bill Gurley 🩷</div>
+    <div class="debate-text">
+      Marc has hit the nail on the head — <strong>"market opportunity" and "this company" are two separate things.</strong><br><br>
+      This is a pattern I've warned about repeatedly on Above the Crowd: <strong>"A bad business model in a good market with an excessive valuation."</strong><br><br>
+      Look at history:<br>
+      — <strong>Pets.com</strong>: The pet market was real. The business model was garbage.<br>
+      — <strong>Webvan</strong>: The grocery delivery market was real. They expanded too fast and died.<br><br>
+      WeWork is on the same trajectory. <strong>Demand for flexible office space is real. But the long-term lease / short-term resale model has a structural vulnerability to economic cycles.</strong><br><br>
+      $5B valuation? Regus/IWG has 10x more locations than WeWork and <strong>is actually profitable, with a market cap of $4B.</strong> What's the basis for WeWork being worth more than Regus? <strong>The brand? Free beer?</strong>
+    </div>
+  </div>
+
+  <div class="debate-entry wild">
+    <div class="debate-role wild-role">🃏 WILD CARD</div>
+    <div class="debate-speaker">Peter Thiel 🟣</div>
+    <div class="debate-text">
+      This debate has crystallized the core issue. <strong>There are only two scenarios for WeWork:</strong><br><br>
+      <strong>Scenario A — "Real Estate Company":</strong> Apply Regus multiples. Revenue $628M x 2-3x = <strong>$1.2-1.9B valuation.</strong> The current $5B is 3-4x overvalued.<br><br>
+      <strong>Scenario B — "Tech Platform":</strong> As Marc described — space operations OS + SaaS + data. Applying SaaS multiples makes $10B+ possible. <strong>But this is a "wouldn't it be nice" future, not the present reality.</strong><br><br>
+      The key investment question: <strong>What is the probability of transitioning from Scenario A to Scenario B?</strong><br><br>
+      My answer: <strong>Less than 10%.</strong> Adam Neumann wants to open more buildings, not build software. And SoftBank's unlimited capital enables the "open more buildings" strategy, eliminating the incentive to transition to Scenario B.<br><br>
+      <strong>PASS.</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ROUND 5 -->
+<div class="round" style="border-bottom:none;">
+  <div class="round-header">Round 5 — Final Positions + Conditional Views</div>
+
+  <div class="debate-entry bull">
+    <div class="debate-role bull-role">🟢 THE BULL</div>
+    <div class="debate-speaker">Marc Andreessen 🔵</div>
+    <div class="debate-text">
+      After five rounds of debate, <strong>I'll honestly admit that my conviction has weakened.</strong><br><br>
+      At the start, I was close to INVEST with the thesis that "software is eating real estate." But it's true that it failed Bill's unit economics analysis and Peter's monopoly test.<br><br>
+      <strong>My final verdict: DIG DEEPER.</strong> Conditions:<br>
+      1) Meet Adam Neumann and get specifics on the <strong>"tech transformation roadmap"</strong><br>
+      2) Verify <strong>unit economics at mature locations (2+ years)</strong><br>
+      3) Review the <strong>enterprise client pipeline</strong> and contract durations<br><br>
+      But honestly? <strong>Peter's assessment of "less than 10% probability of Scenario B transition" is likely correct.</strong> And betting $5B valuation on that 10% doesn't offer a favorable risk-reward ratio.
+    </div>
+  </div>
+
+  <div class="debate-entry bear">
+    <div class="debate-role bear-role">🔴 THE BEAR</div>
+    <div class="debate-speaker">Bill Gurley 🩷</div>
+    <div class="debate-text">
+      <strong>PASS. Final.</strong><br><br>
+      My position has not changed from start to finish in this debate. Here's the summary:<br><br>
+      <strong>1) Duration mismatch = structural time bomb.</strong> In a recession, members leave but lease obligations remain.<br>
+      <strong>2) Unit economics unproven.</strong> CapEx payback period of 7-10 years per location, with cash burning in the interim.<br>
+      <strong>3) Monopoly impossible.</strong> No network effects, no switching costs, no barriers to entry.<br>
+      <strong>4) Valuation bubble.</strong> 3-4x overvalued relative to Regus.<br><br>
+      One last thing — <strong>this company's greatest risk isn't the business model; it's the unlimited capital supply.</strong> If SoftBank pours in billions of dollars, Adam Neumann will never stop. And <strong>a bad business model growing fast is more dangerous than a bad business model growing slowly.</strong>
+    </div>
+  </div>
+
+  <div class="debate-entry wild">
+    <div class="debate-role wild-role">🃏 WILD CARD</div>
+    <div class="debate-speaker">Peter Thiel 🟣</div>
+    <div class="debate-text">
+      <strong>PASS.</strong><br><br>
+      Let me close with a summary. The takeaway from this debate is clear:<br><br>
+      <strong>WeWork is a textbook case of the difference between a "good idea" and a "good investment."</strong><br><br>
+      Flexible office space? Good idea.<br>
+      Targeting millennials? Good marketing.<br>
+      Space as a Service? Good framing.<br><br>
+      But <strong>there's no reason to bet $5B on a business with no monopoly, no network effects, and margins that worsen as it scales.</strong><br><br>
+      Bill's closing remark is the conclusion of this debate: <strong>"A bad business model growing fast is more dangerous than a bad business model growing slowly."</strong> That will become WeWork's epitaph.<br><br>
+      <strong>And I will not be proven wrong.</strong>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL VERDICTS -->
+<h3 style="font-family:'Instrument Serif',serif; font-size:28px; margin:40px 0 20px;">🏛️ Final Verdicts</h3>
+
+<div class="final-verdict" style="border-left:3px solid var(--dig);">
+  <div class="fv-emoji">🔵</div>
+  <div>
+    <div class="fv-name">Marc Andreessen</div>
+    <div class="fv-verdict" style="color:var(--dig);">DIG DEEPER</div>
+    <div class="fv-reason">"The market opportunity is real, but there's no evidence of a tech transformation. Need to meet Adam to verify, though frankly my expectations are low."</div>
+  </div>
+</div>
+
+<div class="final-verdict" style="border-left:3px solid var(--bear);">
+  <div class="fv-emoji">🩷</div>
+  <div>
+    <div class="fv-name">Bill Gurley</div>
+    <div class="fv-verdict" style="color:var(--bear);">PASS</div>
+    <div class="fv-reason">"Duration mismatch + unproven unit economics + no path to monopoly + valuation bubble. A bad business model growing fast is the most dangerous kind."</div>
+  </div>
+</div>
+
+<div class="final-verdict" style="border-left:3px solid var(--bear);">
+  <div class="fv-emoji">🟣</div>
+  <div>
+    <div class="fv-name">Peter Thiel</div>
+    <div class="fv-verdict" style="color:var(--bear);">PASS</div>
+    <div class="fv-reason">"Monopoly test: 0.5/4 pass. Tech transition probability under 10%. This is a mimetic bubble."</div>
+  </div>
+</div>
+
+<div class="hindsight">
+  <h4>⚠️ Hindsight — What History Proved</h4>
+  <p>
+    <strong>2019 IPO failure.</strong> $47B valuation → dropped to $10B just before IPO → withdrawn. Adam Neumann ousted. Filed for Chapter 11 bankruptcy in 2023. Final value: $0.<br><br>
+    Bill Gurley's "duration mismatch" warning, Peter Thiel's "not a monopoly" verdict, and the "mimetic bubble" analysis were all <strong>precisely correct.</strong> WeWork is the greatest lesson in VC history — <strong>"A good idea ≠ a good investment."</strong>
+  </p>
+</div>
+
+
+<!-- ═══════════ STAGE 4 ═══════════ -->
+<section class="stage-divider">
+  <div class="stage-number">📊 Stage 4</div>
+  <h2 class="stage-title">Comprehensive Report</h2>
+  <p class="stage-subtitle">Key insights, founder questions, and action plans</p>
+</section>
+
+<h3 style="font-family:'Instrument Serif',serif; font-size:24px; margin:32px 0 20px;">🔑 5 Key Insights</h3>
+
+<div class="insight-item">
+  <div class="insight-num">01</div>
+  <div class="insight-title">"Space as a Service" Is Marketing, Not a Moat</div>
+  <div class="insight-desc">Renaming something doesn't change the business model. WeWork's essence is a real estate arbitrage business — long-term leases resold as short-term memberships. The "as a Service" framing doesn't justify a tech valuation. There's a reason Regus trades at a P/E of 15 while running the same business.</div>
+</div>
+
+<div class="insight-item">
+  <div class="insight-num">02</div>
+  <div class="insight-title">Duration Mismatch — A Structural Time Bomb</div>
+  <div class="insight-desc">10-15 year long-term lease liabilities vs. monthly cancellable membership revenue. This structure works during booms, but in a recession, it gets caught in a two-sided vise — member attrition on one side, fixed lease obligations on the other. Structurally identical to a bank's maturity mismatch, but without deposit insurance or a lender of last resort.</div>
+</div>
+
+<div class="insight-item">
+  <div class="insight-num">03</div>
+  <div class="insight-title">Monopoly Test: 0.5 out of 4 — No Network Effects</div>
+  <div class="insight-desc">Of Thiel's four monopoly pillars (proprietary technology, network effects, economies of scale, branding), WeWork satisfies only 0.5. The absence of network effects is particularly damning. Adding members doesn't increase value for existing members — it might even crowd the space. There are no barriers to entry either; anyone can lease a building and open a coworking space.</div>
+</div>
+
+<div class="insight-item">
+  <div class="insight-num">04</div>
+  <div class="insight-title">Mimetic Bubble — Investors Mimicking Investors</div>
+  <div class="insight-desc">SoftBank invests → other VCs follow → valuation rises → "See, it went up" → more investment. This isn't value creation — it's a cycle of mimetic desire. WeWork's journey from $5B to $47B demonstrates that "the market can remain irrational for a long time," but not forever.</div>
+</div>
+
+<div class="insight-item">
+  <div class="insight-num">05</div>
+  <div class="insight-title">"A Bad Model Growing Fast" Is the Most Dangerous</div>
+  <div class="insight-desc">WeWork's growth charts are impressive. But fixed costs grow proportionally with expansion, CapEx explodes, and cash disappears. Slow growth exposes problems early; fast growth hides them — and when it finally blows up, it blows up bigger.</div>
+</div>
+
+<h3 style="font-family:'Instrument Serif',serif; font-size:24px; margin:40px 0 20px;">❓ Questions for the Founder</h3>
+
+<div class="q-section">
+  <div class="q-section-header">
+    <span class="emoji">🔵</span>
+    <span class="name">Marc Andreessen's Questions — "Tech Transformation Potential"</span>
+  </div>
+  <ol class="q-list">
+    <li>You call WeWork a "technology company" — how large is your engineering team, and what percentage of revenue goes to R&D?</li>
+    <li>Have you considered an asset-light model where you license WeWork's operating software to building owners?</li>
+    <li>What share of revenue comes from enterprise clients? What's the average contract length? What percentage are 2-3 year commitments?</li>
+    <li>Are there concrete SaaS product plans leveraging member data? Or is "data utilization" still at the vision stage?</li>
+    <li>In five years, what percentage of WeWork's revenue do you expect to come from "software/services"?</li>
+  </ol>
+</div>
+
+<div class="q-section">
+  <div class="q-section-header">
+    <span class="emoji">🩷</span>
+    <span class="name">Bill Gurley's Questions — "Unit Economics Verification"</span>
+  </div>
+  <ol class="q-list">
+    <li>Can you show the annual P&L of your oldest location (NYC flagship)? What's the true ROI including CapEx?</li>
+    <li>What's the total cost to open one new location (lease deposit + renovation + launch)? How many months to breakeven?</li>
+    <li>What's the monthly member churn rate? Average member tenure? Lifetime value?</li>
+    <li>What's the definition of "EBITDA" in these financial charts? Does it include CapEx, new location costs, and stock-based compensation?</li>
+    <li>In a recession scenario where occupancy drops to 60%, how many months of cash runway do you have before depletion?</li>
+  </ol>
+</div>
+
+<div class="q-section">
+  <div class="q-section-header">
+    <span class="emoji">🟣</span>
+    <span class="name">Peter Thiel's Questions — "The Truth About Monopoly and Vision"</span>
+  </div>
+  <ol class="q-list">
+    <li>If WeWork disappeared, where would members go? Is there any reason they can only use WeWork?</li>
+    <li>You said your mission is to "elevate the world's consciousness" — specifically, how does this mission change your business decisions?</li>
+    <li>If Regus offered the same design and the same community programs tomorrow, how would you respond?</li>
+    <li>Are expansions like WeLive and WeGrow a sign of "focus" or "distraction"? Why are you expanding before the core business achieves monopoly status?</li>
+    <li>Adam, be honest — are you building a "technology company" or a "real estate company"?</li>
+  </ol>
+</div>
+
+<h3 style="font-family:'Instrument Serif',serif; font-size:24px; margin:40px 0 20px;">🎯 Action Plans — "IF I WERE YOU..."</h3>
+
+<div class="action-plan">
+  <h4>🔵 Marc Andreessen — "Make the tech transformation real"</h4>
+  <div class="action-step">
+    <div class="step-num">1</div>
+    <div class="step-text"><strong>Triple the engineering team.</strong> WeWork's key talent is currently in real estate/design/operations. Hire a CTO and build space operations software. Without this, you'll forever be a "real estate company."</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">2</div>
+    <div class="step-text"><strong>Pilot an asset-light model.</strong> In 1-2 cities, test licensing the WeWork brand + operating software to building owners. If it works, the game changes entirely.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">3</div>
+    <div class="step-text"><strong>Build an enterprise sales team.</strong> Freelancer monthly memberships have high churn. Enterprise clients on 2-3 year contracts are the only way to resolve the duration mismatch.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">4</div>
+    <div class="step-text"><strong>Kill side projects like WeLive and WeGrow.</strong> Expanding before the core business (office) reaches monopoly status is a suicide mission.</div>
+  </div>
+</div>
+
+<div class="action-plan">
+  <h4>🩷 Bill Gurley — "Prove the numbers and slow down"</h4>
+  <div class="action-step">
+    <div class="step-num">1</div>
+    <div class="step-text"><strong>Transparently disclose unit economics of mature locations.</strong> Occupancy, margins, and CapEx recovery rates at 2+ year locations. If the numbers are good, you can convince investors. If they're bad... you need to know.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">2</div>
+    <div class="step-text"><strong>Slow down expansion and focus on margins.</strong> 20 profitable locations are worth more than 100 unprofitable ones. "Growth at all costs" is the path to death.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">3</div>
+    <div class="step-text"><strong>Run a recession stress test.</strong> Model cash depletion at 60% occupancy, and secure enough cash reserves to survive it.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">4</div>
+    <div class="step-text"><strong>Stop using made-up metrics like "Community-Adjusted."</strong> Communicate with investors using GAAP financial statements. Trust is long-term value.</div>
+  </div>
+</div>
+
+<div class="action-plan">
+  <h4>🟣 Peter Thiel — "Build a monopoly or walk away"</h4>
+  <div class="action-step">
+    <div class="step-num">1</div>
+    <div class="step-text"><strong>Find a "10x" value that only WeWork can deliver.</strong> Pretty interiors are 2x. 10x comes from technology. AI-driven space optimization, member matching algorithms, automated building operations — that's 10x proprietary technology.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">2</div>
+    <div class="step-text"><strong>Create switching costs.</strong> Right now, a member can leave in a month. Embed members' business infrastructure (payments, CRM, communications) into WeWork, and switching costs emerge.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">3</div>
+    <div class="step-text"><strong>Remember the principle: "Competition is for losers."</strong> Don't compete with Regus on price or design. Create an entirely different category. Currently, WeWork is just "a prettier Regus."</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">4</div>
+    <div class="step-text"><strong>Keep the ego in check.</strong> The mission to "elevate the world's consciousness" is clouding business decisions. The mission can be grand, but execution must be ruthless. Otherwise, the vision becomes "the Theranos of real estate."</div>
+  </div>
+</div>
+
+<h3 style="font-family:'Instrument Serif',serif; font-size:24px; margin:40px 0 20px;">📝 Executive Summary</h3>
+
+<div class="exec-summary">
+  <h3>Investment Committee Final Summary</h3>
+  <p>
+    WeWork (2014) <strong>captured a real market opportunity (independent worker trend, $3.3T commercial real estate) but is fundamentally a company with a flawed business model (long-term lease / short-term resale) and no moat (zero network effects, zero switching costs).</strong> Of the 10 VCs, 5 voted PASS, 4 voted DIG DEEPER, and none voted INVEST. The key risks are duration mismatch (structural collapse during a recession), impossibility of achieving monopoly, and a founder whose ego obstructs business model optimization. <strong>Thiel's "mimetic bubble" analysis and Gurley's warning that "a bad model growing fast is the most dangerous" were precisely validated by the 2019 IPO failure and the 2023 bankruptcy.</strong> WeWork is the most expensive lesson in VC history: <strong>"A good idea ≠ a good investment ≠ a good business model."</strong>
+  </p>
+</div>
+
+</div>
+
+<div class="footer">
+  <div class="container">
+    <p>VC Investment Committee Simulation by Venture Capitalist AI</p>
+    <p style="margin-top:8px; opacity:0.4;">15 VC Personas × WeWork Pitch Deck (2014) — A Cautionary Tale</p>
+  </div>
+</div>
+
+</body>
+</html>

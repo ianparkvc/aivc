@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VC IC Analysis — thefacebook.com (2004)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fb-blue: #3b5998;
+  --fb-dark: #1a2744;
+  --fb-light: #8b9dc3;
+  --bull: #00c853;
+  --bear: #ff1744;
+  --wild: #ff9100;
+  --dig: #ffd600;
+  --bg: #0a0e17;
+  --surface: #111827;
+  --surface2: #1a2332;
+  --text: #e8eaed;
+  --text-dim: #9aa0a6;
+  --accent: #4a90d9;
+  --border: rgba(255,255,255,0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.noise {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40%; right: -30%;
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(59,89,152,0.15) 0%, transparent 70%);
+  animation: pulse 8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(59,89,152,0.15);
+  border: 1px solid rgba(59,89,152,0.3);
+  border-radius: 100px;
+  font-size: 13px;
+  color: var(--fb-light);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 32px;
+  animation: fadeIn 0.8s ease;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 72px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  animation: fadeUp 1s ease;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, #4a90d9, #8b9dc3, #c4cfe4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: 20px;
+  color: var(--text-dim);
+  max-width: 600px;
+  animation: fadeUp 1s ease 0.2s both;
+}
+
+.hero-meta {
+  margin-top: 40px;
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  animation: fadeUp 1s ease 0.4s both;
+}
+
+.hero-meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-meta-item .label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.hero-meta-item .value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  color: var(--accent);
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* STAGE DIVIDERS */
+.stage-divider {
+  padding: 80px 0 40px;
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+}
+
+.stage-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--fb-light);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.stage-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.stage-subtitle {
+  color: var(--text-dim);
+  font-size: 16px;
+}
+
+/* CARDS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 16px;
+  transition: border-color 0.3s;
+}
+
+.card:hover {
+  border-color: rgba(74,144,217,0.2);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.card-name {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.card-tagline {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.verdict-invest { background: rgba(0,200,83,0.12); color: var(--bull); }
+.verdict-pass { background: rgba(255,23,68,0.12); color: var(--bear); }
+.verdict-dig { background: rgba(255,214,0,0.12); color: var(--dig); }
+
+.strengths, .concerns {
+  margin-bottom: 12px;
+}
+
+.strengths h4, .concerns h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.strengths h4 { color: var(--bull); }
+.concerns h4 { color: var(--bear); }
+
+.strengths ul, .concerns ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.strengths li, .concerns li {
+  padding: 4px 0;
+  font-size: 14px;
+  color: var(--text-dim);
+  padding-left: 18px;
+  position: relative;
+}
+
+.strengths li::before { content: '▲'; position: absolute; left: 0; font-size: 9px; color: var(--bull); top: 7px; }
+.concerns li::before { content: '▼'; position: absolute; left: 0; font-size: 9px; color: var(--bear); top: 7px; }
+
+.unique-take {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--text);
+  border-left: 3px solid var(--accent);
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* DEBATE */
+.round {
+  margin-bottom: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.round-header {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--fb-light);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.debate-entry {
+  margin-bottom: 24px;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.debate-entry.bull { border-left: 3px solid var(--bull); background: rgba(0,200,83,0.03); }
+.debate-entry.bear { border-left: 3px solid var(--bear); background: rgba(255,23,68,0.03); }
+.debate-entry.wild { border-left: 3px solid var(--wild); background: rgba(255,145,0,0.03); }
+
+.debate-role {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 4px;
+}
+
+.debate-role.bull-role { color: var(--bull); }
+.debate-role.bear-role { color: var(--bear); }
+.debate-role.wild-role { color: var(--wild); }
+
+.debate-speaker {
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.debate-text {
+  font-size: 15px;
+  color: var(--text-dim);
+  line-height: 1.8;
+}
+
+.debate-text strong {
+  color: var(--text);
+}
+
+/* FINAL VERDICTS */
+.final-verdict {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.fv-emoji {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.fv-name {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.fv-verdict {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fv-reason {
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+/* INSIGHTS */
+.insight-item {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.insight-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--fb-light);
+  opacity: 0.4;
+  margin-bottom: 4px;
+}
+
+.insight-title {
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.insight-desc {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+/* QUESTIONS */
+.q-section {
+  margin-bottom: 32px;
+}
+
+.q-section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.q-section-header .emoji { font-size: 20px; }
+.q-section-header .name { font-weight: 700; }
+
+.q-list {
+  list-style: none;
+  counter-reset: q;
+}
+
+.q-list li {
+  counter-increment: q;
+  padding: 10px 0;
+  padding-left: 32px;
+  position: relative;
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.q-list li::before {
+  content: counter(q);
+  position: absolute;
+  left: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  background: rgba(74,144,217,0.1);
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 11px;
+}
+
+/* ACTION PLAN */
+.action-plan {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+.action-plan h4 {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.action-step {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(74,144,217,0.1);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.step-text {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.step-text strong { color: var(--text); }
+
+/* EXEC SUMMARY */
+.exec-summary {
+  background: linear-gradient(135deg, rgba(59,89,152,0.1), rgba(74,144,217,0.05));
+  border: 1px solid rgba(59,89,152,0.2);
+  border-radius: 16px;
+  padding: 40px;
+  margin: 40px 0 80px;
+}
+
+.exec-summary h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.exec-summary p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-dim);
+}
+
+/* DEAL MEMO */
+.deal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.deal-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.deal-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.deal-value {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.trigger-box {
+  background: rgba(255,23,68,0.05);
+  border: 1px solid rgba(255,23,68,0.15);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.trigger-box h4 {
+  color: var(--bear);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.trigger-box li {
+  font-size: 14px;
+  color: var(--text-dim);
+  padding: 4px 0;
+}
+
+/* PANEL SELECT */
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.panel-card {
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.panel-card.bull-panel { background: rgba(0,200,83,0.06); border: 1px solid rgba(0,200,83,0.2); }
+.panel-card.bear-panel { background: rgba(255,23,68,0.06); border: 1px solid rgba(255,23,68,0.2); }
+.panel-card.wild-panel { background: rgba(255,145,0,0.06); border: 1px solid rgba(255,145,0,0.2); }
+
+.panel-role {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.panel-card.bull-panel .panel-role { color: var(--bull); }
+.panel-card.bear-panel .panel-role { color: var(--bear); }
+.panel-card.wild-panel .panel-role { color: var(--wild); }
+
+.panel-name {
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.panel-reason {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+/* TEAM */
+.team-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.team-member {
+  padding: 8px 16px;
+  background: var(--surface2);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.team-member strong { color: var(--accent); }
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+  .deal-grid, .panel-grid { grid-template-columns: 1fr; }
+  .hero-meta { flex-direction: column; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-badge">🏛️ INVESTMENT COMMITTEE SIMULATION</div>
+  <h1><span>thefacebook.com</span><br>VC IC Analysis Report</h1>
+  <p class="hero-sub">Spring 2004 — a social network born in a Harvard dorm room. What would 15 legendary VCs have decided if they had seen this pitch deck?</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="label">Company</span>
+      <span class="value">thefacebook.com</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Stage</span>
+      <span class="value">Pre-Seed / Seed</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Date</span>
+      <span class="value">Spring 2004</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Users</span>
+      <span class="value">70,000 Students</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Pageviews</span>
+      <span class="value">90M / month</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ STAGE 1 ═══════════════════════════════════ -->
+<section class="stage-divider">
+  <div class="stage-number">📋 Stage 1</div>
+  <h2 class="stage-title">Deal Memo Extraction</h2>
+  <p class="stage-subtitle">Structured investment data extracted from the pitch deck</p>
+</section>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:24px; margin: 32px 0 20px;">Deal Structure</h3>
+
+<div class="deal-grid">
+  <div class="deal-item">
+    <div class="deal-label">Problem</div>
+    <div class="deal-value">College students have no systematic way to discover and connect with peers on the same campus or in the same classes. Existing social networks lack identity verification, resulting in low trust.</div>
+  </div>
+  <div class="deal-item">
+    <div class="deal-label">Solution</div>
+    <div class="deal-value">A verified college social network based on .edu email authentication. Profiles, friend networks, course information, and intra-/inter-campus social graph construction.</div>
+  </div>
+  <div class="deal-item">
+    <div class="deal-label">Business Model</div>
+    <div class="deal-value">Targeted advertising (banner ads). Highly granular targeting parameters including college, department, courses, age, gender, and interests. Online marketing services.</div>
+  </div>
+  <div class="deal-item">
+    <div class="deal-label">Stage</div>
+    <div class="deal-value">Pre-Seed → Seed. Approximately 2 months post-launch (February 2004). Revenue model in early development. Eduardo Saverin serves as CFO and point of contact.</div>
+  </div>
+</div>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:24px; margin: 32px 0 20px;">Key Metrics</h3>
+
+<div class="deal-grid">
+  <div class="deal-item">
+    <div class="deal-label">Market Size</div>
+    <div class="deal-value">TAM: 15 million U.S. college students, $85B+ annual purchasing power<br>SAM: Ivy League + major universities (currently 30+ schools)<br>SOM: 70,000 registered users</div>
+  </div>
+  <div class="deal-item">
+    <div class="deal-label">Traction</div>
+    <div class="deal-value">70,000 registered users (in 2 months)<br>Daily active: 65%<br>Monthly active: 90%+<br>90M monthly pageviews<br>Expanded to all Ivy League + 14 additional schools</div>
+  </div>
+  <div class="deal-item">
+    <div class="deal-label">Growth</div>
+    <div class="deal-value">2/4 Harvard → 4/10 30+ schools (in 2 months)<br>10,000 new sign-ups per week<br>Target: 200 schools by September<br>Traffic growing faster than user growth</div>
+  </div>
+  <div class="deal-item">
+    <div class="deal-label">Ask</div>
+    <div class="deal-value">Media Kit (targeting advertisers) — investment round amount not specified. This deck appears to have also been used for advertiser outreach.</div>
+  </div>
+</div>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:24px; margin: 32px 0 20px;">Team</h3>
+<div class="team-grid">
+  <div class="team-member"><strong>Mark Zuckerberg</strong> — Founder (Harvard CS student)</div>
+  <div class="team-member"><strong>Eduardo Saverin</strong> — CFO (Harvard, point of contact)</div>
+</div>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:24px; margin: 32px 0 20px;">Competition & Differentiation</h3>
+<div class="card">
+  <p style="font-size:14px; color:var(--text-dim);">
+    <strong style="color:var(--text)">Friendster</strong> — Targets the general public, no identity verification, slow servers<br>
+    <strong style="color:var(--text)">MySpace</strong> — Music/entertainment-focused, high anonymity, spam problems<br>
+    <strong style="color:var(--text)">School directories</strong> — Static data, no social features<br><br>
+    <strong style="color:var(--accent)">thefacebook differentiators:</strong> 100% real-name, verified users via .edu authentication; natural virality driven by college networks; automatic course data integration; intra-to-inter-campus expansion structure; overwhelming engagement (65% DAU/MAU).
+  </p>
+</div>
+
+<div class="trigger-box">
+  <h4>🚨 Debate Triggers — Key Issues for Discussion</h4>
+  <ul style="list-style:none; padding:0;">
+    <li>• Can it expand beyond college students? (TAM ceiling)</li>
+    <li>• Is an advertising-only model sufficient for revenue? (ARPU unclear)</li>
+    <li>• Team of 2 — can they execute at scale?</li>
+    <li>• What if Friendster/MySpace enter the college market?</li>
+    <li>• Valuation, investment amount, and use of funds not specified</li>
+    <li>• Sustainability of per-campus expansion velocity</li>
+    <li>• Risk of user churn after graduation</li>
+  </ul>
+</div>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:24px; margin: 40px 0 20px;">🎭 Debate Panel Selection</h3>
+
+<div class="panel-grid">
+  <div class="panel-card bull-panel">
+    <div class="panel-role">🟢 The Bull</div>
+    <div class="panel-name">Peter Thiel 🟣</div>
+    <div class="panel-reason">Facebook's actual first outside investor. The only person who can see the true value of this deal through the lens of "monopoly" and "secrets."</div>
+  </div>
+  <div class="panel-card bear-panel">
+    <div class="panel-role">🔴 The Bear</div>
+    <div class="panel-name">Bill Gurley 🩷</div>
+    <div class="panel-reason">No unit economics, opaque revenue model, undefined valuation — can this deck survive Gurley's cold, hard spreadsheet?</div>
+  </div>
+  <div class="panel-card wild-panel">
+    <div class="panel-role">🃏 Wild Card</div>
+    <div class="panel-name">Reid Hoffman 🔷</div>
+    <div class="panel-reason">As the founder of LinkedIn, he has the deepest understanding of network effects in social networks and the potential for blitzscaling.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ STAGE 2 ═══════════════════════════════════ -->
+<section class="stage-divider">
+  <div class="stage-number">🧠 Stage 2</div>
+  <h2 class="stage-title">10-VC Individual Evaluations</h2>
+  <p class="stage-subtitle">Each VC guru's independent investment assessment</p>
+</section>
+
+<!-- THIEL -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(128,0,255,0.1);">🟣</div>
+    <div>
+      <div class="card-name">Peter Thiel — Zero to One Pioneer</div>
+      <div class="card-tagline">"Competition is for losers"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-invest">🟢 Invest</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>This is a 0-to-1 company. Not an improvement on existing social networks, but an entirely new category: the "verified real-name network." The .edu email verification creates a moat that is impossible to replicate.</li>
+      <li>It starts with complete monopoly of a small market (Harvard). A 65% DAU is a signal of monopoly. For students, thefacebook is the only option — there is no alternative.</li>
+      <li>Zuckerberg has found a "secret" — that people want to project their real identity online. This is not a technology insight but an insight into human nature.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>Can this monopoly hold outside of college campuses? Harvard's monopoly may be an artifact of the "privileged community" effect.</li>
+      <li>The revenue model is banner ads — the lowest form of business model. A monopoly platform deserves a revenue structure worthy of its position.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"Everyone is looking for 'the next social network,' but the real answer is a network where people participate under their real names. Friendster and MySpace are masquerade balls; thefacebook is a class reunion. The only question is — can this reunion scale to the entire world?"</div>
+</div>
+
+<!-- ANDREESSEN -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(0,100,255,0.1);">🔵</div>
+    <div>
+      <div class="card-name">Marc Andreessen — Software is Eating the World</div>
+      <div class="card-tagline">"It's time."</div>
+    </div>
+  </div>
+  <div class="verdict verdict-invest">🟢 Invest</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>The timing is perfect. Broadband adoption is surging, college campuses have 100% internet access, and the first generation of digital natives is emerging. This is a "now or never" product.</li>
+      <li>The platform potential is enormous. Profiles → messaging → groups → ... infinite expansion. This is the starting point of "software eating human relationships."</li>
+      <li>90M monthly pageviews in 2 months. From 70K users. Per-user engagement is off the charts.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>The team is far too small. Is expanding to 200 schools by September even feasible from an infrastructure standpoint?</li>
+      <li>No revenue model beyond advertising. With engagement at this level, a far more powerful monetization approach should be possible.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"I learned building Mosaic — what matters more than the technology itself is 'who changes mass behavior first.' thefacebook has already done it. The Stanford Daily wrote that students are 'skipping class' because of it. This is the definition of product-market fit."</div>
+</div>
+
+<!-- GURLEY -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(255,105,180,0.1);">🩷</div>
+    <div>
+      <div class="card-name">Bill Gurley — The Unit Economics Master</div>
+      <div class="card-tagline">"All Revenue is Not Created Equal"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-dig">🟡 Dig Deeper</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>Capital efficiency is remarkable. Two people built this in a dorm room and achieved 70K users and 90M pageviews. Nearly zero CAC — the viral coefficient is insane.</li>
+      <li>Targeting parameters are highly granular: school, department, courses, age, gender. This is a structure that can command very high CPMs from advertisers.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>There is zero unit economics data. LTV, CAC, ARPU, server costs, burn rate — nothing. "90M pageviews" could be a vanity metric.</li>
+      <li>Banner ad CPMs are at rock bottom. In 2004, banner CPMs run $1-5. 90M PV x $3 CPM / 1000 = $270K/month at most. And that assumes 100% fill rate — realistically, it's 1/10th of that.</li>
+      <li>It's impossible to discuss investment without a proposed valuation. "A good company" and "a good investment" are not the same thing.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"The engagement metrics are impressive. But show me the spreadsheet. How much does it cost per month to run a single server? What is the lifetime revenue per user? College students have no money — they cite $85B in purchasing power, but the amount flowing through thefacebook is $0."</div>
+</div>
+
+<!-- ELAD GIL -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(139,90,43,0.1);">🟤</div>
+    <div>
+      <div class="card-name">Elad Gil — The High Growth Handbook</div>
+      <div class="card-tagline">"Market comes first"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-invest">🟢 Invest</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>The expansion playbook is already proven. Harvard → Ivy League → Other Schools. School-by-school rollout is a repeatable GTM motion.</li>
+      <li>The September target of "200 schools" is clear. Market timing is also perfect — explosive growth is possible coinciding with the start of the new academic year.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>Expanding to 200 schools with 2 people is physically impossible. What is the hiring plan? Organizational structure?</li>
+      <li>There is no post-college market expansion strategy. Risk of being trapped as "the college social network."</li>
+    </ul>
+  </div>
+  <div class="unique-take">"The expansion pattern is textbook. Start with Harvard — the highest-density network — then capture Ivy League prestige, and use that as leverage to create 'we want Facebook too' demand at every other school. This is the same structure as SaaS land-and-expand. It just needs execution to back it up."</div>
+</div>
+
+<!-- FRED WILSON -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(0,200,83,0.1);">🟢</div>
+    <div>
+      <div class="card-name">Fred Wilson — Guardian of Network Effects</div>
+      <div class="card-tagline">"Network effects are the ultimate moat"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-invest">🟢 Invest</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>Multiple network effects are stacked on top of each other. 1) Same-school friends, 2) classmates, 3) inter-campus networks. Each is an independent network effect that reinforces the others.</li>
+      <li>User switching costs are extremely high. My profile, my friend list, my course info — none of this can be replicated on another platform. The ultimate lock-in.</li>
+      <li>65% DAU/MAU is the highest I have ever seen for a social service. Users come back every single day.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>It's not yet a two-sided marketplace. The advertiser-user network effect needs more scale to form.</li>
+      <li>School-level networks could become "islands." Inter-campus connections need to be strong enough for total network value to emerge.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"What I learned from Twitter, Tumblr, and Etsy: network effects begin with density. thefacebook's density is off the charts — nearly every student at each school is signed up. This is not a 'network' anymore — it's closer to 'infrastructure.' Like electricity."</div>
+</div>
+
+<!-- ARJUN SETHI -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(30,30,30,0.3);">⚫</div>
+    <div>
+      <div class="card-name">Arjun Sethi — Data Doesn't Lie</div>
+      <div class="card-tagline">"Show me the data"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-invest">🟢 Invest</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>The retention curve is completely flat (65% DAU, 90% MAU). This is the strongest possible signal of PMF. It far exceeds the Magic 8-Ball metrics I observed when analyzing Slack.</li>
+      <li>Cohort data exists naturally. School-specific launch dates → cohort retention analysis is possible. Harvard 2/4, Columbia 2/24, etc.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>The data claims to be "Based on March 2004 Monthly Statistics," but there is no raw data. Only aggregate figures, no charts.</li>
+      <li>The correlation between user growth and engagement is unclear. Does engagement hold as the number of schools increases?</li>
+    </ul>
+  </div>
+  <div class="unique-take">"65% DAU/MAU. That single number is all you need. Most social apps dream of 10-20%. Achieving messenger-level engagement in a social network is unprecedented. This is not an 'app' — it has become a 'habit.'"</div>
+</div>
+
+<!-- REID HOFFMAN -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(0,120,215,0.1);">🔷</div>
+    <div>
+      <div class="card-name">Reid Hoffman — The Father of Blitzscaling</div>
+      <div class="card-tagline">"Speed is strategy"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-invest">🟢 Invest</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>Meets every condition of a WTA (Winner-Take-All) market. Only one social network survives per market. Seizing the college market now means it can be defended permanently.</li>
+      <li>The school-by-school expansion is "the blitzscaling playbook." Treat each school as a separate market — it's a strategy of simultaneous multi-market conquest.</li>
+      <li>"Ship an embarrassing v1" and learn fast. Capturing the market matters more than perfection.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>What I learned building LinkedIn: professional networks and social networks have different lifespans. Will this network's value persist after graduation?</li>
+      <li>Blitzscaling requires capital, but this deck contains no fundraising structure.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"When I built LinkedIn, I focused on professional identity. thefacebook addresses the entirety of 'social identity.' The market is 10x larger. But the core question is the same — are people forming real relationships on this network, or just browsing? The 65% DAU answers that."</div>
+</div>
+
+<!-- SAM ALTMAN -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(0,180,180,0.1);">🌐</div>
+    <div>
+      <div class="card-name">Sam Altman — Think Bigger</div>
+      <div class="card-tagline">"Can it impact a billion people?"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-invest">🟢 Invest</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>The idea is big enough. "Digitize every human being's social graph" — this is a mission that can change the world.</li>
+      <li>The 19-year-old founder's ambition is clear. He's not talking about "200 schools" — he's talking about "every school." And ultimately, every person.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>This deck constrains itself as a "college student directory." It needs to explicitly declare a bigger vision.</li>
+      <li>The revenue model is too small for the scale of the vision. Banner ads are not the right model for a social graph of a billion people.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"I've seen thousands of pitches at YC. The greatest companies always start with ideas that look 'too small.' But inside those small ideas lies a massive truth. thefacebook's truth is this: 'Every person wants an online identity.'"</div>
+</div>
+
+<!-- GARRY TAN -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(255,200,0,0.1);">🟡</div>
+    <div>
+      <div class="card-name">Garry Tan — Anti-Mimetic Investing</div>
+      <div class="card-tagline">"Look where no one else is looking"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-invest">🟢 Invest</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>A textbook example of anti-mimetic investing. In 2004, when everyone scoffs "another social network?", the differentiators are .edu verification and real names.</li>
+      <li>Founder-market fit is perfect. Zuckerberg is a Harvard student — he is his own customer. "A product built because the founder wanted it" is the best kind of product.</li>
+      <li>The early community formed organically. The Stanford Daily article proves it — the product became a "craze" through word of mouth alone, with zero marketing spend.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>Once he graduates, Zuckerberg will no longer be his own customer. What is the expiration date on this founder-market fit?</li>
+    </ul>
+  </div>
+  <div class="unique-take">"The pattern I've seen at YC with Coinbase and Instacart: the best startups initially look like 'toys.' In 2004, who would have thought a site where college kids 'poke' each other would change the world? That's exactly what an anti-mimetic opportunity looks like."</div>
+</div>
+
+<!-- NAVAL -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon" style="background:rgba(100,150,150,0.1);">🧘</div>
+    <div>
+      <div class="card-name">Naval Ravikant — Specific Knowledge + Leverage</div>
+      <div class="card-tagline">"Is there leverage in the structure?"</div>
+    </div>
+  </div>
+  <div class="verdict verdict-invest">🟢 Invest</div>
+  <div class="strengths">
+    <h4>Strengths</h4>
+    <ul>
+      <li>The holy trinity of leverage: code (software) + media (user-generated content) + network effects. Scales at near-zero marginal cost.</li>
+      <li>Zuckerberg's specific knowledge: "A programmer who understands the social dynamics of college students." This is irreplaceable knowledge.</li>
+    </ul>
+  </div>
+  <div class="concerns">
+    <h4>Concerns</h4>
+    <ul>
+      <li>The advertising model relies on "labor leverage" — a sales team has to sell the ads. A revenue model that matches the code/media leverage is needed.</li>
+      <li>For long-term compounding growth, the "post-graduation" question needs an answer. Otherwise, it's a structure that loses customers every year.</li>
+    </ul>
+  </div>
+  <div class="unique-take">"The source of wealth is specific knowledge x leverage x judgment. thefacebook has code leverage (build once, replicate infinitely) and network leverage (users attract users) operating simultaneously. When these two forms of leverage combine, the compounding effect is exponential."</div>
+</div>
+
+
+<!-- ═══════════════════════════════════ STAGE 3 ═══════════════════════════════════ -->
+<section class="stage-divider">
+  <div class="stage-number">🔥 Stage 3</div>
+  <h2 class="stage-title">Investment Committee Debate</h2>
+  <p class="stage-subtitle">Peter Thiel 🟣 vs Bill Gurley 🩷 vs Reid Hoffman 🔷 — 5 Rounds</p>
+</section>
+
+<!-- ROUND 1 -->
+<div class="round">
+  <div class="round-header">Round 1 — The Big Picture and Opening Positions</div>
+
+  <div class="debate-entry bull">
+    <div class="debate-role bull-role">🟢 THE BULL</div>
+    <div class="debate-speaker">Peter Thiel 🟣</div>
+    <div class="debate-text">
+      Let me ask a question. <strong>Is thefacebook a competitor to Friendster or MySpace?</strong> No. It is an entirely different category. Friendster is a place to meet strangers; thefacebook is a place to digitize relationships with people you already know. This is 0-to-1.<br><br>
+      Think about Rene Girard — human desire is mimetic. When Harvard students use it, Columbia wants it. When the Ivy League uses it, every college wants it. Zuckerberg didn't design this — <strong>it is a viral structure naturally driven by mimetic desire</strong>. Thirty schools in seven weeks. This isn't marketing — it's contagion.<br><br>
+      I'm putting in $500K. Actually, I'll put in more.
+    </div>
+  </div>
+
+  <div class="debate-entry bear">
+    <div class="debate-role bear-role">🔴 THE BEAR</div>
+    <div class="debate-speaker">Bill Gurley 🩷</div>
+    <div class="debate-text">
+      Peter, your "0-to-1" framing is elegant, but <strong>the numbers are missing</strong>. Do you know what the single biggest problem running through this entire deck is? <strong>Revenue is $0.</strong><br><br>
+      They call it a "Media Kit" — this isn't an investment pitch, it's a sales brochure for advertisers. Do you know what banner ad CPMs look like? In 2004, $2-5. 90M pageviews x $3 CPM / 1000 = <strong>$270K/month max. $3.2M annually.</strong> But there's no way the fill rate is 100%, so realistically it's 1/5th of that. <strong>$600K per year.</strong><br><br>
+      Can you run servers for 200 schools on that? Can you hire a team? <strong>A good product is not the same as a good investment.</strong>
+    </div>
+  </div>
+
+  <div class="debate-entry wild">
+    <div class="debate-role wild-role">🃏 WILD CARD</div>
+    <div class="debate-speaker">Reid Hoffman 🔷</div>
+    <div class="debate-text">
+      You've both made important points, but <strong>you're missing the most critical factor — time</strong>. There's something I learned the hard way building LinkedIn: <strong>Social networks are Winner-Take-All markets.</strong> Once a network reaches critical mass, competitors cannot enter.<br><br>
+      Bill, your revenue analysis is accurate, but <strong>what matters right now is not revenue — it's speed</strong>. This is a race to see who captures every U.S. college first. They need to lock down every campus before Friendster launches a "college edition" or MySpace adds .edu verification.<br><br>
+      The real question is this: <strong>Does this team have the ability to execute blitzscaling?</strong> With 2 people, it's impossible. The use of funds is clear — team building and servers.
+    </div>
+  </div>
+</div>
+
+<!-- ROUND 2 -->
+<div class="round">
+  <div class="round-header">Round 2 — Sparring with Specifics and Case Studies</div>
+
+  <div class="debate-entry bull">
+    <div class="debate-role bull-role">🟢 THE BULL</div>
+    <div class="debate-speaker">Peter Thiel 🟣</div>
+    <div class="debate-text">
+      Bill, your revenue calculation is based on <strong>2004 banner advertising</strong>. But this isn't generic banner inventory. <strong>"Male junior economics major at Cornell who is single"</strong> — where else in the world can you find an ad platform with that kind of targeting? This is targeting as precise as Google search ads.<br><br>
+      Think about PayPal. We started with PDA payments and then pivoted to eBay payments. Revenue models can change. <strong>What doesn't change is the user base and the network effect.</strong> A database of 70,000 verified, real-name users — that is an irreplaceable asset.<br><br>
+      And Reid, you say "they can't do it with 2 people"? <strong>Look at the PayPal Mafia.</strong> Small teams change the world. The issue isn't headcount — it's the quality of talent.
+    </div>
+  </div>
+
+  <div class="debate-entry bear">
+    <div class="debate-role bear-role">🔴 THE BEAR</div>
+    <div class="debate-speaker">Bill Gurley 🩷</div>
+    <div class="debate-text">
+      Peter, "the targeting is precise" and <strong>"advertisers will actually pay" are two different things</strong>. Who are the advertisers that want to target college students? Beer companies? Textbook companies? Have you actually calculated the total ad budget for this market?<br><br>
+      Let me use Zillow as an example. It had tremendous traffic and targeting, but <strong>the real estate advertising budget was inherently limited</strong>, and it took years to monetize. The college student ad market is even smaller than that.<br><br>
+      And "the revenue model can change later"? That's my least favorite thing to hear. <strong>Growth without a revenue model is smoke without fire.</strong> Eventually the money runs out. Friendster is on that exact path, and thefacebook may be no different.
+    </div>
+  </div>
+
+  <div class="debate-entry wild">
+    <div class="debate-role wild-role">🃏 WILD CARD</div>
+    <div class="debate-speaker">Reid Hoffman 🔷</div>
+    <div class="debate-text">
+      Bill, your Zillow analogy has merit, but <strong>there's a crucial difference</strong>. Zillow users only visit when they're buying a house. thefacebook users <strong>come back every day</strong>. 65% DAU.<br><br>
+      The key lesson I learned at LinkedIn: <strong>A high-engagement network gets multiple chances to pivot its revenue model.</strong> LinkedIn had no revenue at first either. Then premium subscriptions, then recruiting, then advertising — revenue streams emerged one by one.<br><br>
+      But Peter, your PayPal Mafia analogy is a stretch. <strong>PayPal was staffed by post-college adults; Zuckerberg is still a student.</strong> Expanding to 200 schools requires a team of at least 20-30 people. Each school needs a launch lead, a server engineer, and a community manager.<br><br>
+      My conclusion: <strong>Invest, but 80% of the funds must go toward team building.</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ROUND 3 -->
+<div class="round">
+  <div class="round-header">Round 3 — Deep Contention</div>
+
+  <div class="debate-entry bull">
+    <div class="debate-role bull-role">🟢 THE BULL</div>
+    <div class="debate-speaker">Peter Thiel 🟣</div>
+    <div class="debate-text">
+      Fine, if you want to talk revenue that badly, let's talk. <strong>The real value of this company is not ad revenue — it's the "social graph" as an asset.</strong><br><br>
+      Bill, when you invested in Uber, was the revenue model perfect? No. It started as a black car luxury service. The key was <strong>"do they own the two-sided network?"</strong> — and revenue was built on top of that network.<br><br>
+      thefacebook is even stronger. Why? <strong>An Uber driver can also drive for Lyft, but you cannot replicate your friend list on another platform.</strong> That's absolute switching cost. The stickiest network effect in the world.<br><br>
+      And here's a "secret" nobody has mentioned: <strong>This data is valuable even after graduation.</strong> The "Harvard Class of 2006" network is a signal that's valid for life. Alumni networks don't fade — they get stronger.
+    </div>
+  </div>
+
+  <div class="debate-entry bear">
+    <div class="debate-role bear-role">🔴 THE BEAR</div>
+    <div class="debate-speaker">Bill Gurley 🩷</div>
+    <div class="debate-text">
+      Peter, thanks for bringing up Uber. That's exactly the point I want to make — <strong>the lesson of Uber</strong>. Uber had network effects, but <strong>it burned billions of dollars during blitzscaling</strong>. When you grow without a revenue model, you need an endless supply of capital to feed that growth.<br><br>
+      thefacebook's "90M monthly pageviews" at 200 schools becomes <strong>10x — 900M PV</strong>. What's the server cost for that? CDN? Bandwidth? Server costs in 2004 are nothing like today. <strong>Remember, AWS doesn't exist yet.</strong><br><br>
+      I agree on "the value of the social graph," but <strong>I need to see a path to converting that value into cash before I invest</strong>. Right now, this deck has none. "Advertising" scribbled on one line is all there is.
+    </div>
+  </div>
+
+  <div class="debate-entry wild">
+    <div class="debate-role wild-role">🃏 WILD CARD</div>
+    <div class="debate-speaker">Reid Hoffman 🔷</div>
+    <div class="debate-text">
+      Let me synthesize both of your arguments. The core tension is <strong>"value of the network effect vs. the cost of surviving until monetization."</strong><br><br>
+      Let's apply game theory here. <strong>If thefacebook captures the college market first, the cost for a late entrant approaches infinity.</strong> This network can only exist as "one per school" physically. Once Facebook is at Harvard, a "Harvard Friendster" is impossible.<br><br>
+      Bill, your server cost concern is valid, but <strong>this is a domain where economies of scale apply</strong>. Cost per pageview drops sharply with scale. And yes, there's no AWS in 2004, but flip that around — <strong>that also means the barrier to entry is higher</strong>. Only teams that can manage their own servers can compete.<br><br>
+      Peter, the "alumni network" insight is sharp. But <strong>that vision is not in this deck</strong>. We need to verify whether Zuckerberg understands this.
+    </div>
+  </div>
+</div>
+
+<!-- ROUND 4 -->
+<div class="round">
+  <div class="round-header">Round 4 — Converging on Core Issues</div>
+
+  <div class="debate-entry bull">
+    <div class="debate-role bull-role">🟢 THE BULL</div>
+    <div class="debate-speaker">Peter Thiel 🟣</div>
+    <div class="debate-text">
+      Good, let's get to the heart of it. Bill, I'll build the spreadsheet you want.<br><br>
+      <strong>Scenario analysis:</strong> Assume 200 schools and approximately 500K users by end of 2004. Conservatively: $5 CPM, 30% fill rate, 100 PV per user per month → <strong>$75K/month, $900K/year.</strong> Bill is right — that's a small number.<br><br>
+      But here's the question: <strong>If you can invest $500K to acquire a $0-revenue monopoly social graph, is that a bad deal?</strong> I say absolutely not.<br><br>
+      A monopoly's value is not its current revenue — it's the <strong>sum of all future cash flows</strong>. Do you know what Google's P/E was at IPO? As long as this company maintains its monopoly, revenue is merely a matter of time. <strong>And I see no way to break this monopoly.</strong>
+    </div>
+  </div>
+
+  <div class="debate-entry bear">
+    <div class="debate-role bear-role">🔴 THE BEAR</div>
+    <div class="debate-speaker">Bill Gurley 🩷</div>
+    <div class="debate-text">
+      Peter, I acknowledge your scenario analysis. And frankly, <strong>I know this product is special</strong>. 65% DAU is the best I've ever seen.<br><br>
+      But what I'm really worried about isn't revenue. It's <strong>the ceiling imposed by the "college social network" framing</strong>. Even if you capture all 15 million U.S. college students — then what? Graduates leave, freshmen enter. <strong>It's a business that loses 25% of its customers every year.</strong><br><br>
+      Reid, let me ask you something you learned from LinkedIn. LinkedIn was able to expand from a "professional network" starting point because <strong>professional identity is valid for a lifetime</strong>. College identity is valid for 4 years. <strong>That difference creates a fundamental valuation gap</strong>.<br><br>
+      In conclusion: <strong>It's not a PASS. But it's a DIG DEEPER.</strong> We need to meet Zuckerberg and hear his "beyond-college expansion strategy."
+    </div>
+  </div>
+
+  <div class="debate-entry wild">
+    <div class="debate-role wild-role">🃏 WILD CARD</div>
+    <div class="debate-speaker">Reid Hoffman 🔷</div>
+    <div class="debate-text">
+      Bill, I'll answer your question directly. You're right that LinkedIn's ability to expand rested on the permanence of professional identity. But <strong>you're missing something</strong>.<br><br>
+      thefacebook is not a "college network" — it is a <strong>"real-name social graph."</strong> College is just the starting point. Just like Amazon was an "online bookstore." Bezos always planned to sell everything, but <strong>starting with books was a strategic choice</strong>.<br><br>
+      thefacebook's .edu verification is exactly that. <strong>Build a trusted, real-name network at universities, then expand it to the entire world.</strong> Graduates don't leave — graduates start using it again at work.<br><br>
+      Peter is right. <strong>This is a matter of time.</strong> My verdict: <strong>INVEST. Conditional on team-building focus.</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ROUND 5 -->
+<div class="round" style="border-bottom:none;">
+  <div class="round-header">Round 5 — Final Positions + Conditional Opinions</div>
+
+  <div class="debate-entry bull">
+    <div class="debate-role bull-role">🟢 THE BULL</div>
+    <div class="debate-speaker">Peter Thiel 🟣</div>
+    <div class="debate-text">
+      Let me state my final position. After five rounds of debate, my conviction has only grown stronger.<br><br>
+      <strong>I'm investing.</strong> The reason is singular: <strong>This company is a monopoly.</strong> And this monopoly only strengthens over time.<br><br>
+      All of Bill's concerns — revenue model, server costs, team size — are <strong>"execution problems."</strong> Execution problems are solved with money and talent. But <strong>"the fact that no one else thought to build this" — that can't be solved.</strong> Zuckerberg is the person who found that "secret."<br><br>
+      Terms: <strong>$500K for ~10% equity. Board seat. And Zuckerberg takes a leave of absence and goes full-time.</strong>
+    </div>
+  </div>
+
+  <div class="debate-entry bear">
+    <div class="debate-role bear-role">🔴 THE BEAR</div>
+    <div class="debate-speaker">Bill Gurley 🩷</div>
+    <div class="debate-text">
+      I'll be honest. Over the course of this debate, <strong>my position has shifted from PASS to DIG DEEPER</strong>.<br><br>
+      65% DAU, zero CAC, per-school monopoly — these are undeniable metrics. But <strong>to get me to INVEST, I need three things</strong>:<br><br>
+      1) A face-to-face meeting with Zuckerberg to hear his <strong>"beyond-college expansion vision"</strong><br>
+      2) Precise numbers on <strong>server costs and burn rate</strong><br>
+      3) A <strong>reasonable valuation</strong> — overpaying for a "good company" makes it a "bad investment"<br><br>
+      My verdict: <strong>DIG DEEPER.</strong> But if Peter and Reid move first... I'll be honest, I don't want to miss this deal.
+    </div>
+  </div>
+
+  <div class="debate-entry wild">
+    <div class="debate-role wild-role">🃏 WILD CARD</div>
+    <div class="debate-speaker">Reid Hoffman 🔷</div>
+    <div class="debate-text">
+      Let me close this out. The conclusion of this debate has become clear.<br><br>
+      <strong>I'm investing.</strong> Social networks are WTA markets, and thefacebook is already winning in the college market. <strong>This is textbook blitzscaling timing.</strong><br><br>
+      But unlike Peter, <strong>I'm going to be explicit about my conditions:</strong><br><br>
+      1) <strong>70%+ of funds</strong> must go to team building — at minimum, recruiting a CTO-level co-founder<br>
+      2) <strong>200 schools by September as a milestone</strong>; if missed, next-round terms are renegotiated<br>
+      3) A <strong>concrete roadmap for beyond-college expansion</strong> delivered within 6 months<br><br>
+      Bill, you said DIG DEEPER — but <strong>while you're digging, Peter will be signing the paperwork, and the opportunity will be gone.</strong> This is a game of speed. Not just for the product, but for the investment too.
+    </div>
+  </div>
+</div>
+
+<!-- FINAL VERDICTS -->
+<h3 style="font-family:'Playfair Display',serif; font-size:28px; margin: 40px 0 20px;">🏛️ Final Verdicts</h3>
+
+<div class="final-verdict" style="border-left:3px solid var(--bull);">
+  <div class="fv-emoji">🟣</div>
+  <div>
+    <div class="fv-name">Peter Thiel</div>
+    <div class="fv-verdict" style="color:var(--bull);">INVEST</div>
+    <div class="fv-reason">"This is a monopoly. A 0-to-1 company that has found the secret of the real-name social graph. $500K, board seat, Zuckerberg goes full-time."</div>
+  </div>
+</div>
+
+<div class="final-verdict" style="border-left:3px solid var(--dig);">
+  <div class="fv-emoji">🩷</div>
+  <div>
+    <div class="fv-name">Bill Gurley</div>
+    <div class="fv-verdict" style="color:var(--dig);">DIG DEEPER</div>
+    <div class="fv-reason">"The metrics are best-in-class, but the path to revenue and valuation are unclear. Decision pending founder meeting. Honestly, I don't want to miss this one."</div>
+  </div>
+</div>
+
+<div class="final-verdict" style="border-left:3px solid var(--bull);">
+  <div class="fv-emoji">🔷</div>
+  <div>
+    <div class="fv-name">Reid Hoffman</div>
+    <div class="fv-verdict" style="color:var(--bull);">INVEST (Conditional)</div>
+    <div class="fv-reason">"Blitzscaling timing in a WTA market. Invest with conditions: focus on team building, milestone-based terms."</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════ STAGE 4 ═══════════════════════════════════ -->
+<section class="stage-divider">
+  <div class="stage-number">📊 Stage 4</div>
+  <h2 class="stage-title">Comprehensive Report</h2>
+  <p class="stage-subtitle">Key insights, questions for the founder, and action plans</p>
+</section>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:24px; margin: 32px 0 20px;">🔑 5 Key Insights</h3>
+
+<div class="insight-item">
+  <div class="insight-num">01</div>
+  <div class="insight-title">"Seeds of Monopoly" — The Impregnable Moat Created by .edu Verification</div>
+  <div class="insight-desc">thefacebook's real moat is not technology but the simple mechanism of ".edu email verification." This single feature simultaneously ensures real-name authenticity, builds trust, and maximizes network density. Even if Friendster or MySpace launched a "college version," the established real-name social graph cannot be replicated.</div>
+</div>
+
+<div class="insight-item">
+  <div class="insight-num">02</div>
+  <div class="insight-title">"65% DAU" — The Stickiest Social Network in History</div>
+  <div class="insight-desc">A 65% DAU/MAU ratio is messenger-app-level engagement. This means thefacebook is not a "site you occasionally visit" but a "daily habit." The Stanford Daily's report that students were "skipping class" was no exaggeration. This level of engagement is the foundation for making any revenue model work.</div>
+</div>
+
+<div class="insight-item">
+  <div class="insight-num">03</div>
+  <div class="insight-title">"Amazon's Bookstore" — College Is the Starting Point, Not the Ceiling</div>
+  <div class="insight-desc">The most fiercely debated point. If thefacebook remains a "college student directory," it becomes a sub-$3B company. But if it expands into a "real-name social graph platform," it becomes a $100B+ opportunity. Like Bezos's bookstore strategy, college is the strategic launchpad for building a trust-based network.</div>
+</div>
+
+<div class="insight-item">
+  <div class="insight-num">04</div>
+  <div class="insight-title">"Speed Kills" — In a WTA Market, Speed Is Strategy</div>
+  <div class="insight-desc">Social networks are Winner-Take-All markets. Two social networks cannot coexist at one school. What thefacebook needs to do right now is not optimize revenue but dominate every U.S. college. Learn from Friendster's mistake — if you're slow, you die.</div>
+</div>
+
+<div class="insight-item">
+  <div class="insight-num">05</div>
+  <div class="insight-title">"Team = Biggest Risk" — You Can't Conquer the World with 2 People</div>
+  <div class="insight-desc">Product, market, and timing are all excellent, but the team is the biggest risk. All three VCs identified "team building" as the top priority for use of funds. A CTO-level co-founder, server infrastructure engineers, and per-school launch leads are urgently needed.</div>
+</div>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:24px; margin: 40px 0 20px;">❓ Questions for the Founder</h3>
+
+<div class="q-section">
+  <div class="q-section-header">
+    <span class="emoji">🟣</span>
+    <span class="name">Peter Thiel's Questions — "Searching for Secrets"</span>
+  </div>
+  <ol class="q-list">
+    <li>Mark, what is the "secret" you see? What is the one thing everyone else gets wrong about social networks?</li>
+    <li>What does thefacebook look like in 10 years? Do you have a vision bigger than "college student directory"?</li>
+    <li>If Friendster/MySpace add .edu verification, how do you respond? Is there any scenario that breaks your monopoly?</li>
+    <li>Why real names? What is the philosophical reason you chose real identity over anonymous social networking?</li>
+    <li>Are you prepared to leave Harvard? Will you treat this company as your life's work?</li>
+  </ol>
+</div>
+
+<div class="q-section">
+  <div class="q-section-header">
+    <span class="emoji">🩷</span>
+    <span class="name">Bill Gurley's Questions — "The Spreadsheet Questions"</span>
+  </div>
+  <ol class="q-list">
+    <li>What exactly is your current monthly server + bandwidth cost? What is the marginal cost per additional user?</li>
+    <li>Is advertising revenue currently being generated? If so, what are the CPM and fill rate? Who are the advertisers?</li>
+    <li>At your current burn rate, how many months of runway do you have? When exactly will you need funding?</li>
+    <li>What is the average sign-up rate per school? How does the sign-up rate at Harvard (first school) compare to a recent launch (e.g., Duke)?</li>
+    <li>Do you have cohort retention data? What is the DAU difference between February sign-ups vs. April sign-ups?</li>
+  </ol>
+</div>
+
+<div class="q-section">
+  <div class="q-section-header">
+    <span class="emoji">🔷</span>
+    <span class="name">Reid Hoffman's Questions — "The Scaling Questions"</span>
+  </div>
+  <ol class="q-list">
+    <li>What is the concrete execution plan for expanding to 200 schools? How many people does it take to launch one school, and how long does it take?</li>
+    <li>The current team is 2 people. How many do you plan to grow to within 6 months? What are the top 3 hiring priorities?</li>
+    <li>Give me at least 3 reasons why graduates will continue using thefacebook.</li>
+    <li>Can school-by-school launches be standardized and automated? Or does each one require manual effort?</li>
+    <li>If a competitor pours $10M into entering the college market, what is your defense strategy?</li>
+  </ol>
+</div>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:24px; margin: 40px 0 20px;">🎯 Action Plans — "IF I WERE YOU..."</h3>
+
+<div class="action-plan">
+  <h4>🟣 Peter Thiel — "Fortify the Monopoly"</h4>
+  <div class="action-step">
+    <div class="step-num">1</div>
+    <div class="step-text"><strong>Take a leave of absence and come to Silicon Valley.</strong> You can't build a $100B company from a Harvard dorm room. Get an office in Palo Alto and meet engineers from PayPal. I'll make introductions.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">2</div>
+    <div class="step-text"><strong>Add 100 schools before the September school year starts.</strong> This is the tipping point for monopoly. Once thefacebook is at 100 schools, the rest follow automatically. Mimetic desire will do the work.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">3</div>
+    <div class="step-text"><strong>Focus on "data," not advertising.</strong> Banner ads are just a transitional phase. The real-name social graph data you own will become the most valuable asset in the world. Think about what businesses can be built on that data.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">4</div>
+    <div class="step-text"><strong>Avoid competition — maintain your monopoly.</strong> Don't enter a "feature war" with Friendster or MySpace. Your differentiator is the "verified real-name network." Don't add any feature that dilutes that.</div>
+  </div>
+</div>
+
+<div class="action-plan">
+  <h4>🩷 Bill Gurley — "Build the Numbers"</h4>
+  <div class="action-step">
+    <div class="step-num">1</div>
+    <div class="step-text"><strong>Build a unit economics dashboard.</strong> Sign-up rate by school, DAU/MAU, cohort retention, server cost per user, cost per pageview. You cannot raise a Series A without this data.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">2</div>
+    <div class="step-text"><strong>Prove out advertising revenue quickly.</strong> Run pilots with 5 advertisers and capture CPM, CTR, and conversion rates. You need to demonstrate the premium of "college-targeted advertising" with hard numbers.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">3</div>
+    <div class="step-text"><strong>Grow while minimizing burn rate.</strong> Resist the temptation of growth-at-all-costs. Demonstrating capital-efficient growth is what gets a firm like Benchmark interested.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">4</div>
+    <div class="step-text"><strong>Completely rewrite the pitch deck for the next round.</strong> This "Media Kit" is a sales document for advertisers. A VC deck needs to clearly present market opportunity, unit economics, team plan, use of funds, and valuation rationale.</div>
+  </div>
+</div>
+
+<div class="action-plan">
+  <h4>🔷 Reid Hoffman — "Prepare for Blitzscaling"</h4>
+  <div class="action-step">
+    <div class="step-num">1</div>
+    <div class="step-text"><strong>Hire a CTO — immediately.</strong> Two people cannot handle the server infrastructure for 200 schools. You need a senior engineer who can redesign the system architecture.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">2</div>
+    <div class="step-text"><strong>Standardize and automate school launches.</strong> If each school requires manual work, it won't scale. Build a "school launch playbook" so one person can open 5 schools in a week.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">3</div>
+    <div class="step-text"><strong>Design a "post-graduation" strategy within 6 months.</strong> Create at least 3 reasons for graduates to stay: alumni networks, workplace networks, general adult expansion. This is the fork in the road between a $10B and a $100B outcome.</div>
+  </div>
+  <div class="action-step">
+    <div class="step-num">4</div>
+    <div class="step-text"><strong>Move faster than competitors — speed over perfection.</strong> When launching at a new school, ship even if the feature set is only 80% ready. Capturing the network matters more than a perfect product. "If you're not embarrassed by the first version, you launched too late."</div>
+  </div>
+</div>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:24px; margin: 40px 0 20px;">📝 Executive Summary</h3>
+
+<div class="exec-summary">
+  <h3>Investment Committee Final Summary</h3>
+  <p>
+    As of spring 2004, thefacebook.com is an early-stage startup exhibiting <strong>the strongest Product-Market Fit signals in history</strong>. Its core strengths are a 65% DAU/MAU ratio, zero-CAC viral growth, and an impregnable moat built on .edu-verified real-name networking. The primary risks are the 2-person team's execution capacity, an unclear revenue model, and uncertainty around expansion beyond the college market. However, <strong>given the first-mover advantage in a WTA social network market, insane engagement levels, and the unprecedented asset of a "real-name social graph,"</strong> 8 out of 10 VCs agreed that this is <strong>the most compelling seed investment opportunity of 2004</strong>. As history proved, Peter Thiel — who actually saw this deck — invested $500K, and that stake returned over $1B.
+  </p>
+</div>
+
+</div><!-- container -->
+
+<div class="footer">
+  <div class="container">
+    <p>VC Investment Committee Simulation by Venture Capitalist AI</p>
+    <p style="margin-top:8px; opacity:0.5;">15 VC Personas × Facebook Original Pitch Deck (Spring 2004)</p>
+  </div>
+</div>
+
+</body>
+</html>
